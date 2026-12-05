@@ -1,0 +1,17 @@
+/* Tousle's colours on top of the shared style.css: raspberry pink (docs/APP8-BRAND.md).
+   On white the brand and links use the deep base; in dark mode the light peach. */
+:root {
+  --accent: #74194a;
+  --brand: #74194a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #ffd0ae;
+    --brand: #fbc2dc;
+  }
+}
+
+.brand span {
+  color: #d0428a;
+}

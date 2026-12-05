@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tousle Privacy Policy</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="tousle.css">
+</head>
+<body>
+<div class="page">
+  <header>
+    <a class="brand" href="index.html">tou<span>sle</span></a>
+    <nav>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </header>
+  <p class="lang">English · <a href="#zh">中文</a></p>
+
+  <main>
+    <section lang="en">
+      <h1>Privacy Policy</h1>
+      <p class="updated">Last updated: 4 December 2026 (draft, before launch)</p>
+      <p>Tousle (“Tousle”, “we”, “us”) lets you try hairstyles and hair colors on your own photo, see how a short cut grows back, and see yourself, or you and a partner, years from now. This policy explains what the app handles, why, where it goes and how long we keep it. Because Tousle works with photos of faces, we keep as little as possible.</p>
+
+      <div class="summary">
+        <h2>The short version</h2>
+        <ul>
+          <li>No sign-up. Your looks are saved on your phone only.</li>
+          <li>When you make a picture, your selfie (and a partner’s photo, if you add one) is sent to an AI service in Singapore to make that picture, and is not stored by us. The finished picture comes back to your phone.</li>
+          <li>The face-shape scan runs entirely on your phone. We never receive face measurements or face geometry, and we do not create, store or share face templates.</li>
+          <li>We keep simple usage records (no images) for 90 days.</li>
+          <li>We don’t sell your data, show ads, train AI on your photos, or track you across other apps.</li>
+        </ul>
+      </div>
+
+      <h2>What we handle and why</h2>
+      <ol>
+        <li><strong>Anonymous identifiers.</strong> On first launch the app creates a random device ID, kept in your phone’s secure storage (the Keychain on iPhone), and an anonymous account on our backend. We use them to count your free and subscribed pictures, to know whether you subscribe, and to prevent abuse. They aren’t linked to your name or contact details. The app only shows a short “support code” made from the device ID.</li>
+        <li><strong>Face-shape scan.</strong> The scan uses the camera and Apple’s on-device face detection (and, on iPhones with Face ID, ARKit face tracking) to work out your face shape and proportions. This happens on your phone; the measurements stay on your phone and are deleted when you delete your data or the app. We never receive them and never use them for advertising or analytics.</li>
+        <li><strong>Pictures you make.</strong> When you tap to make a look, the app sends your selfie, resized to about 1,000 pixels, together with what to make (for example “a chin-length bob”, “6 months of growth” or your age for the aging view). For “Grow old together” it also sends the partner photo you add. Our server passes them to Alibaba Cloud Model Studio (Singapore region) to make the picture. The photo is kept only in memory while the picture is made and is never written to our storage. The finished pictures are held on Alibaba Cloud’s storage for up to 24 hours so your phone can download them, then they are saved on your phone only. Please only use photos of yourself, or of someone who agreed.</li>
+        <li><strong>Usage and subscription records.</strong> For each request we record when it ran, what kind it was (hairstyle, grow-back, aging or together), how many pictures it made and whether it worked, with no images, to manage costs, limits and abuse. For subscriptions we keep whether you subscribe and until when. Payments are handled by Apple and verified for us by RevenueCat (see below); we never see your payment details.</li>
+        <li><strong>Support emails.</strong> If you email us, we receive your email address and message and use them only to reply.</li>
+      </ol>
+      <p>We don’t collect your location, contacts, advertising identifiers, or any photos other than the ones you choose to use. Pictures you share leave your phone through the app you choose; we don’t receive them.</p>
+
+      <h2>Who processes your data</h2>
+      <ul>
+        <li><strong>Supabase</strong> runs our backend (database and server functions), hosted in Singapore.</li>
+        <li><strong>Alibaba Cloud Model Studio</strong> (Singapore region) runs the image model (Wan) that makes your pictures. It receives the photos and instructions for each picture. Its own privacy terms also apply.</li>
+        <li><strong>Apple</strong> handles subscriptions through the App Store, and provides the on-device face detection the scan uses.</li>
+        <li><strong>RevenueCat</strong> (United States) checks each subscription with Apple and tells our server whether you subscribe. It receives the random device ID and your purchase records (plan, price, currency, country and the store transaction ID), never your name, photos or payment details. Its own privacy policy also applies.</li>
+      </ul>
+      <p>These services operate in different countries, so your data may be processed outside the country you live in, including in Singapore and the United States. We share only what each service needs to do its job.</p>
+
+      <h2>How long we keep data</h2>
+      <table>
+        <tr><th>Data</th><th>Kept</th></tr>
+        <tr><td>Your selfie and any partner photo</td><td>Not stored by us; in memory only while the picture is made</td></tr>
+        <tr><td>Finished pictures on Alibaba Cloud</td><td>Up to 24 hours, for your phone to download</td></tr>
+        <tr><td>Face-shape measurements</td><td>On your phone only, until you delete your data or the app</td></tr>
+        <tr><td>Usage records</td><td>90 days</td></tr>
+        <tr><td>Subscription status</td><td>While it applies, and as long as needed for accounting. RevenueCat keeps its copy of purchase records under its own policy.</td></tr>
+        <tr><td>Support emails</td><td>As long as needed to help you</td></tr>
+      </table>
+
+      <h2>Your choices and rights</h2>
+      <ul>
+        <li><strong>Delete your data:</strong> in the app, go to Profile → Delete my data. This deletes your looks and scan from your phone and your usage records and anonymous account from our servers. We keep whether the free look was used, linked only to the random device ID.</li>
+        <li>You can ask us for a copy of your data, or ask us to correct or delete it, by emailing us with your support code.</li>
+        <li>You can withdraw your consent to sending photos to AI at any time by deleting your data; the app asks again before it sends anything.</li>
+        <li>Residents of places with biometric privacy laws (such as Illinois, Texas or Washington): we do not collect, store or share biometric identifiers or face templates. The face-shape scan stays on your device, and photos are used only to make the picture you ask for.</li>
+      </ul>
+
+      <h2>Children</h2>
+      <p>Tousle isn’t intended for children under 13, and the app asks for your age. Don’t use photos of children. We don’t knowingly collect children’s data.</p>
+
+      <h2>Security</h2>
+      <p>Data travels over encrypted connections, photos are never written to our storage, and access to our systems is restricted.</p>
+
+      <h2>Changes</h2>
+      <p>If we change this policy, we’ll update the date above. If a change affects what is sent to AI or to whom, the app will show you the new terms before you continue.</p>
+
+      <h2>Contact</h2>
+      <p><a href="mailto:contact@litongintl.com">contact@litongintl.com</a></p>
+    </section>
+
+    <hr class="divider">
+
+    <section id="zh" lang="zh-Hans">
+      <h1>隐私政策</h1>
+      <p class="updated">最后更新：2026 年 12 月 4 日（上线前草稿）</p>
+      <p>Tousle（以下称“Tousle”或“我们”）让你在自己的照片上试发型和发色、看短发怎么长回来、看看多年后的自己，或你和另一半一起变老的样子。本政策说明 App 处理哪些数据、为什么、发送给谁、保存多久。因为 Tousle 处理的是人脸照片，我们尽可能少保留数据。</p>
+
+      <div class="summary">
+        <h2>简要说明</h2>
+        <ul>
+          <li>无需注册。你的造型只保存在你的手机上。</li>
+          <li>生成图片时，你的自拍（以及你添加的另一半的照片）会发送给新加坡的 AI 服务，只用于生成这一张图，我们不保存。生成的图片返回到你的手机。</li>
+          <li>脸型扫描完全在你的手机上完成。我们从不接收脸部测量数据或脸部几何信息，也不创建、保存或分享人脸模板。</li>
+          <li>我们保留简单的使用记录（不含任何图片）90 天。</li>
+          <li>我们不出售你的数据，不展示广告，不用你的照片训练 AI，也不跨 App 追踪你。</li>
+        </ul>
+      </div>
+
+      <h2>我们处理哪些数据，以及为什么</h2>
+      <ol>
+        <li><strong>匿名标识。</strong>首次打开时，App 生成一个随机设备 ID（保存在手机安全存储中，iPhone 为钥匙串），并在我们的后端创建一个匿名账号，用来计算免费和订阅的生成次数、判断是否订阅，并防止滥用。它们不与你的姓名或联系方式关联。App 里只显示由设备 ID 生成的简短“支持码”。</li>
+        <li><strong>脸型扫描。</strong>扫描使用相机和 Apple 的设备端人脸检测（带 Face ID 的 iPhone 还会用 ARKit 人脸追踪）判断你的脸型和比例。整个过程在手机上完成，测量结果只存在手机里，删除数据或删除 App 后即清除。我们从不接收这些数据，也绝不用于广告或数据分析。</li>
+        <li><strong>你生成的图片。</strong>你点击生成时，App 会发送你的自拍（缩小到约 1000 像素）以及要生成的内容（比如“齐下巴波波头”“长了 6 个月”，或用于变老功能的年龄）。“一起变老”还会发送你添加的另一半的照片。我们的服务器把这些交给阿里云百炼（新加坡地域）生成图片。照片只在生成期间保存在内存里，从不写入我们的存储。生成好的图片会在阿里云的存储上保留最多 24 小时，供你的手机下载，之后只保存在你的手机上。请只使用你本人的照片，或已征得对方同意的照片。</li>
+        <li><strong>使用和订阅记录。</strong>每次请求，我们记录时间、类型（发型、长回来、变老或一起变老）、生成了几张、是否成功（不含任何图片），用于控制成本、限额和防止滥用。订阅方面，我们保留是否订阅以及到期时间。付款由 Apple 处理，并由 RevenueCat 帮我们核实（见下文），我们看不到你的支付信息。</li>
+        <li><strong>客服邮件。</strong>如果你给我们发邮件，我们会收到你的邮箱和内容，仅用于回复你。</li>
+      </ol>
+      <p>我们不收集你的位置、通讯录、广告标识符，也不读取你选择使用的照片以外的任何照片。你分享出去的图片通过你选择的 App 发出，我们不会收到。</p>
+
+      <h2>谁会处理你的数据</h2>
+      <ul>
+        <li><strong>Supabase</strong>：我们的后端服务（数据库和服务器函数），部署在新加坡。</li>
+        <li><strong>阿里云百炼</strong>（新加坡地域）：运行生成图片的模型（万相），会收到每张图所需的照片和指令，也按其自身的隐私条款处理。</li>
+        <li><strong>Apple</strong>：处理 App Store 订阅，并提供扫描所用的设备端人脸检测。</li>
+        <li><strong>RevenueCat</strong>（美国）：向 Apple 核实订阅，并通知我们的服务器你是否订阅。它会收到随机设备 ID 和购买记录（方案、价格、币种、国家和交易编号），不会收到你的姓名、照片或支付信息。它也按自身隐私政策处理数据。</li>
+      </ul>
+      <p>这些服务分布在不同国家和地区，因此你的数据可能在你所在国家以外处理，包括新加坡和美国。我们只提供每项服务完成工作所必需的数据。</p>
+
+      <h2>保存期限</h2>
+      <table>
+        <tr><th>数据</th><th>保存多久</th></tr>
+        <tr><td>你的自拍和另一半的照片</td><td>我们不保存，只在生成期间存在于内存</td></tr>
+        <tr><td>阿里云上生成好的图片</td><td>最多 24 小时，供手机下载</td></tr>
+        <tr><td>脸型测量结果</td><td>只在你的手机上，直到你删除数据或 App</td></tr>
+        <tr><td>使用记录</td><td>90 天</td></tr>
+        <tr><td>订阅状态</td><td>订阅有效期间，以及记账所需的期限。RevenueCat 按自身政策保存它那份购买记录</td></tr>
+        <tr><td>客服邮件</td><td>处理你的问题所需的期限</td></tr>
+      </table>
+
+      <h2>你的选择和权利</h2>
+      <ul>
+        <li><strong>删除数据：</strong>在 App 里进入“我的 → 删除我的数据”。这会删除手机上的造型和扫描结果，以及我们服务器上的使用记录和匿名账号。我们会保留是否用过免费的那一次，只与随机设备 ID 关联。</li>
+        <li>你可以发邮件并附上支持码，要求获取、更正或删除你的数据。</li>
+        <li>你可以随时通过删除数据撤回“把照片发送给 AI”的同意，App 再次发送前会重新征求同意。</li>
+        <li>对于有生物识别隐私法的地区（如美国伊利诺伊州、德克萨斯州、华盛顿州）的居民：我们不收集、保存或分享生物识别标识或人脸模板。脸型扫描只在你的设备上进行，照片只用于生成你要的图片。</li>
+      </ul>
+
+      <h2>儿童</h2>
+      <p>Tousle 不面向 13 岁以下儿童，App 会询问你的年龄。请不要使用儿童的照片。我们不会有意收集儿童的数据。</p>
+
+      <h2>安全</h2>
+      <p>数据通过加密连接传输，照片从不写入我们的存储，我们的系统访问权限受到严格限制。</p>
+
+      <h2>政策变更</h2>
+      <p>如果本政策有变更，我们会更新上面的日期。如果变更涉及发送给 AI 的内容或接收方，App 会在你继续使用前展示新的说明。</p>
+
+      <h2>联系我们</h2>
+      <p><a href="mailto:contact@litongintl.com">contact@litongintl.com</a></p>
+    </section>
+  </main>
+
+  <footer>© 2026 Tousle</footer>
+</div>
+</body>
+</html>
