@@ -29,3 +29,19 @@ h1 {
 .brand {
   font-family: Georgia, "Times New Roman", serif;
 }
+
+.cta {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--bg);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 15px;
+}
