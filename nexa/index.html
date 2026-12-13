@@ -4522,18 +4522,24 @@ button:focus-visible {
       '客户端 v1.0.0 · macOS / Windows 已发布'
     ];
     let items = FALLBACK.slice();
-    let pos = 0;
+    let cursor = 0;               // 下一个要插入的条目索引
     const ROWS = 3;               // 可视行数
     const SPEED = 3200;           // 每条停留时长
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    function addRow() {
+      const li = document.createElement('li');
+      li.textContent = items[cursor % items.length];
+      cursor += 1;
+      track.appendChild(li);
+      return li;
+    }
+
     function fill() {
       track.innerHTML = '';
-      for (let i = 0; i < Math.min(items.length, ROWS + 2); i++) {
-        const li = document.createElement('li');
-        li.textContent = items[(pos + i) % items.length];
-        track.appendChild(li);
-      }
+      cursor = 0;
+      const n = Math.min(items.length, ROWS + 2);
+      for (let i = 0; i < n; i++) addRow();
     }
 
     function step() {
@@ -4549,9 +4555,7 @@ button:focus-visible {
         track.style.transition = 'none';
         track.style.transform = 'translateY(0)';
         track.removeChild(first);
-        const li = document.createElement('li');
-        li.textContent = items[(pos + track.children.length) % items.length];
-        track.appendChild(li);
+        addRow();
         // 重置后下一帧恢复过渡
         requestAnimationFrame(() => { track.style.transition = ''; });
       };
