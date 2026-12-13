@@ -2633,6 +2633,290 @@ button:focus-visible {
 @media (max-width: 720px) {
   .pcard-gift.is-solo .g-text { font-size: 15px; letter-spacing: .02em; }
 }
+
+/* ---------- 购买弹窗 ---------- */
+.buy { padding: 0; border: 0; background: transparent; color: var(--text); max-width: none; max-height: none; overflow: visible; }
+.buy::backdrop { background: rgba(6, 6, 7, .62); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.buy[open] { animation: buy-in .32s cubic-bezier(.2, .8, .2, 1); }
+.buy[open]::backdrop { animation: buy-fade .3s ease; }
+@keyframes buy-in { from { opacity: 0; transform: translateY(12px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes buy-fade { from { opacity: 0; } to { opacity: 1; } }
+.buy-card {
+  position: relative; width: min(500px, calc(100vw - 32px)); max-height: calc(100vh - 48px); overflow: auto;
+  border-radius: 24px; padding: 26px 26px 22px;
+  background: radial-gradient(120% 60% at 0% 0%, rgba(194, 155, 94, .13), transparent 55%), linear-gradient(180deg, #1F1F23, #17171A);
+  border: 1px solid rgba(236, 232, 222, .1);
+  box-shadow: 0 40px 100px -30px rgba(0, 0, 0, .8), inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+.buy-card::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(150deg, rgba(217, 184, 127, .55), rgba(217, 184, 127, 0) 38%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+}
+.buy-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.buy-eyebrow { font-size: 12px; letter-spacing: .14em; color: var(--accent); }
+.buy-head h3 { margin-top: 6px; display: flex; align-items: center; gap: 9px; font-size: 24px; font-weight: 700; letter-spacing: -.01em; }
+.buy-head h3 em { font-style: normal; font-family: var(--f-mono); font-size: 12px; font-weight: 500; color: var(--accent); padding: 2px 7px; border-radius: 6px; border: 1px solid rgba(221, 190, 133, .35); }
+.buy-x { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; color: var(--mute); background: rgba(236, 232, 222, .05); border: 0; cursor: pointer; transition: background .2s, color .2s; }
+.buy-x:hover { background: rgba(236, 232, 222, .1); color: var(--text); }
+.buy-x svg { width: 18px; height: 18px; }
+
+.buy-body { margin-top: 20px; display: grid; gap: 20px; }
+.buy-plan { border-radius: 18px; padding: 6px 6px 16px; background: rgba(0, 0, 0, .22); border: 1px solid rgba(236, 232, 222, .07); }
+.buy-seg { position: relative; display: grid; grid-template-columns: 82px 1fr 1fr; padding: 4px; border-radius: 13px; background: rgba(236, 232, 222, .05); }
+.buy-seg-thumb { position: absolute; top: 4px; bottom: 4px; left: 4px; border-radius: 10px; background: linear-gradient(180deg, #2A2A2F, #232327); box-shadow: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 6px 14px -8px rgba(0, 0, 0, .8); transition: transform .36s cubic-bezier(.3, .7, .2, 1), width .36s cubic-bezier(.3, .7, .2, 1); }
+.buy-seg button { position: relative; z-index: 1; height: 38px; border: 0; background: none; border-radius: 10px; font-size: 14px; color: var(--mute); cursor: pointer; transition: color .2s; }
+.buy-seg button[aria-checked="true"] { color: var(--text); font-weight: 600; }
+.buy-seg button i { font-style: normal; margin-left: 5px; font-size: 11px; font-weight: 650; color: var(--ok); }
+.buy-lines { margin: 14px 12px 0; display: grid; gap: 9px; font-size: 14px; }
+.buy-lines div { display: flex; justify-content: space-between; gap: 12px; color: var(--dim); }
+.buy-lines dd { color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.buy-lines .off dd { color: var(--ok); }
+.buy-lines .sub { font-size: 12.5px; color: var(--mute); }
+.buy-lines .sub dd { color: var(--mute); }
+.buy-incl { margin: 14px 12px 0; padding-top: 14px; border-top: 1px dashed rgba(236, 232, 222, .12); display: flex; flex-wrap: wrap; gap: 7px; list-style: none; }
+.buy-incl li { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 999px; font-size: 12.5px; color: var(--dim); background: rgba(236, 232, 222, .05); border: 1px solid rgba(236, 232, 222, .07); }
+.buy-incl li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.buy-incl li.gift { color: #F4C9B9; background: rgba(210, 56, 31, .14); border-color: rgba(240, 97, 63, .3); }
+.buy-incl li.gift::before { background: #F0613F; }
+
+.buy-label { display: block; font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 9px; }
+.buy-field input {
+  width: 100%; height: 48px; padding: 0 15px; border-radius: 13px; font: inherit; font-size: 15px; color: var(--text);
+  background: rgba(0, 0, 0, .28); border: 1px solid rgba(236, 232, 222, .12); outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.buy-field input::placeholder { color: rgba(236, 232, 222, .3); }
+.buy-field input:focus { border-color: rgba(217, 184, 127, .7); box-shadow: 0 0 0 4px rgba(194, 155, 94, .16); }
+.buy-field.is-bad input { border-color: #E2725B; box-shadow: 0 0 0 4px rgba(226, 114, 91, .14); }
+.buy-hint { display: block; margin-top: 8px; font-size: 12.5px; color: var(--mute); }
+.buy-err { display: block; font-size: 12.5px; color: #F09A86; min-height: 0; }
+.buy-field.is-bad .buy-hint { display: none; }
+.buy-field.is-bad .buy-err { margin-top: 8px; }
+
+.buy-pay { border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.buy-pay legend { grid-column: 1 / -1; padding: 0; }
+.pay-opt { position: relative; display: flex; align-items: center; gap: 10px; height: 54px; padding: 0 14px; border-radius: 14px; cursor: pointer; background: rgba(0, 0, 0, .22); border: 1px solid rgba(236, 232, 222, .1); transition: border-color .2s, background .2s; }
+.pay-opt:hover { border-color: rgba(236, 232, 222, .2); }
+.pay-opt input { position: absolute; opacity: 0; pointer-events: none; }
+.pay-opt:has(input:checked) { border-color: rgba(217, 184, 127, .75); background: linear-gradient(180deg, rgba(194, 155, 94, .12), rgba(194, 155, 94, .04)); }
+.pay-opt:has(input:focus-visible) { box-shadow: 0 0 0 4px rgba(194, 155, 94, .2); }
+.pay-ico { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; font-size: 14px; font-weight: 700; color: #FFFFFF; }
+.pay-ico.ali { background: #1677FF; }
+.pay-ico.wx { background: #07C160; }
+.pay-name { font-size: 14.5px; font-weight: 600; color: var(--text); }
+.pay-dot { margin-left: auto; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid rgba(236, 232, 222, .25); transition: border-color .2s, box-shadow .2s; }
+.pay-opt:has(input:checked) .pay-dot { border-color: #D9B87F; box-shadow: inset 0 0 0 4px #1C1C20, inset 0 0 0 9px #D9B87F; }
+
+.buy-foot { margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(236, 232, 222, .09); }
+.buy-total { display: flex; align-items: baseline; justify-content: space-between; }
+.buy-total > span { font-size: 15px; font-weight: 600; color: var(--dim); }
+.buy-total s { margin-right: 10px; font-size: 14px; color: var(--mute); }
+.buy-total b { font-family: var(--f-head); font-size: 34px; font-weight: 700; letter-spacing: -.03em; color: #F0DDB4; font-variant-numeric: tabular-nums; }
+.buy-save { min-height: 18px; margin-top: 2px; text-align: right; font-size: 12.5px; color: var(--ok); }
+.buy-go { margin-top: 14px; height: 52px; font-size: 16px; font-weight: 650; border-radius: 14px; }
+.buy-go.is-busy { opacity: .7; pointer-events: none; }
+.buy-next { margin-top: 14px; display: flex; gap: 8px; font-size: 12.5px; line-height: 1.6; color: var(--mute); }
+.buy-next svg { flex: none; width: 16px; height: 16px; margin-top: 2px; color: var(--accent); }
+.buy-done { margin-top: 14px; padding: 12px 14px; border-radius: 12px; display: grid; gap: 4px; font-size: 12.5px; color: var(--dim); background: rgba(201, 130, 23, .1); border: 1px solid rgba(240, 177, 78, .3); }
+.buy-done b { color: #F0B14E; font-size: 13.5px; }
+@media (max-width: 560px) {
+  .buy { margin: auto 0 0; width: 100%; }
+  .buy[open] { animation: buy-up .34s cubic-bezier(.2, .8, .2, 1); }
+  @keyframes buy-up { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .buy-card { width: 100vw; max-height: 92vh; border-radius: 22px 22px 0 0; padding: 22px 18px calc(18px + env(safe-area-inset-bottom)); }
+  .buy-head h3 { font-size: 21px; }
+  .buy-seg { grid-template-columns: 64px 1fr 1fr; }
+  .buy-total b { font-size: 30px; }
+}
+@media (prefers-reduced-motion: reduce) { .buy[open], .buy[open]::backdrop { animation: none; } }
+
+/* 购买弹窗：桌面左右两栏，矮屏也能一屏放下 */
+.buy-side { display: grid; gap: 20px; align-content: start; }
+@media (min-width: 761px) {
+  .buy-card { width: min(880px, calc(100vw - 48px)); padding: 28px 30px 26px; }
+  .buy-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: stretch; }
+  .buy-plan { display: flex; flex-direction: column; padding: 6px 6px 18px; background: radial-gradient(90% 70% at 0% 0%, rgba(194, 155, 94, .1), transparent 60%), rgba(0, 0, 0, .22); }
+  .buy-plan .buy-incl { margin-top: auto; }
+  .buy-plan .buy-lines { margin-bottom: 18px; }
+  .buy-side { display: flex; flex-direction: column; gap: 18px; }
+  .buy-foot { margin-top: auto; padding-top: 16px; }
+  .buy-total b { font-size: 32px; }
+}
+.buy-incl::before { content: "这个版本包含"; flex-basis: 100%; margin-bottom: 3px; font-size: 12px; letter-spacing: .06em; color: var(--mute); }
+@media (max-width: 760px) {
+  /* 手机：付款按钮固定在底部，不用滚到最下面 */
+  .buy-foot { position: sticky; bottom: calc(-18px - env(safe-area-inset-bottom)); margin: 18px -18px calc(-18px - env(safe-area-inset-bottom)); padding: 14px 18px calc(16px + env(safe-area-inset-bottom)); background: linear-gradient(180deg, rgba(23, 23, 26, .92), #17171A 30%); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 2; }
+  .buy-foot .buy-next { display: none; }
+  .buy-side .buy-pay { margin-bottom: 0; }
+}
+@media (max-width: 760px) { .buy-plan + .buy-side::after { content: "付款后点右下角「在线客服」发送订单号，专人为你采购配置服务器和住宅 IP。到期不续费即停止，不会自动扣款。"; font-size: 12.5px; line-height: 1.6; color: var(--mute); order: 3; } }
+
+/* ---------- 购买记录 ---------- */
+.rec-btn { position: relative; display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 14px; border-radius: 12px; font: inherit; font-size: 13.5px; font-weight: 550; color: var(--dim); background: rgba(236, 232, 222, .04); border: 1px solid rgba(236, 232, 222, .1); cursor: pointer; transition: color .2s, background .2s, border-color .2s; }
+.rec-btn:hover { color: var(--text); background: rgba(236, 232, 222, .08); border-color: rgba(236, 232, 222, .18); }
+.rec-btn svg { width: 17px; height: 17px; }
+.rec-n { position: absolute; top: -6px; right: -6px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; display: grid; place-items: center; font-style: normal; font-size: 11px; font-weight: 700; color: #17130C; background: #D9B87F; box-shadow: 0 0 0 2px #0E0E10; }
+.rec-n.pop { animation: rec-pop .5s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes rec-pop { 0% { transform: scale(.4); } 100% { transform: scale(1); } }
+
+.buy-done { display: grid; gap: 12px; padding: 16px; border-radius: 16px; background: linear-gradient(180deg, rgba(47, 158, 110, .1), rgba(47, 158, 110, .03)); border: 1px solid rgba(108, 211, 162, .28); color: var(--dim); font-size: 12.5px; }
+.buy-done[hidden] { display: none; }
+.bd-top { display: flex; align-items: center; gap: 12px; }
+.bd-top b { display: block; font-size: 16px; color: var(--text); }
+.bd-top div span { font-size: 12.5px; color: var(--mute); }
+.bd-ok { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; color: #0E1F17; background: #6CD3A2; animation: bd-in .45s cubic-bezier(.3, 1.5, .5, 1); }
+.bd-ok svg { width: 20px; height: 20px; }
+@keyframes bd-in { from { transform: scale(.3); opacity: 0; } to { transform: none; opacity: 1; } }
+.bd-no, .ord-no { display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 6px 0 14px; border-radius: 11px; background: rgba(0, 0, 0, .3); border: 1px solid rgba(236, 232, 222, .08); }
+.bd-no > span, .ord-no > span { font-size: 12px; color: var(--mute); }
+.bd-no code, .ord-no code { font-family: var(--f-mono); font-size: 14px; letter-spacing: .04em; color: #F0DDB4; }
+.copy-no { margin-left: auto; height: 30px; padding: 0 12px; border-radius: 8px; font: inherit; font-size: 12.5px; color: var(--text); background: rgba(236, 232, 222, .08); border: 0; cursor: pointer; transition: background .2s; }
+.copy-no:hover { background: rgba(236, 232, 222, .14); }
+.copy-no.ok { color: #6CD3A2; }
+.bd-note { line-height: 1.6; color: var(--mute); }
+.buy-go[hidden] { display: none; }
+
+.rec { padding: 0; border: 0; background: transparent; color: var(--text); max-width: none; max-height: none; height: 100%; margin: 0 0 0 auto; overflow: visible; }
+.rec::backdrop { background: rgba(6, 6, 7, .55); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.rec[open] { animation: rec-in .38s cubic-bezier(.2, .8, .2, 1); }
+.rec[open]::backdrop { animation: buy-fade .3s ease; }
+@keyframes rec-in { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+.rec-card { position: relative; display: flex; flex-direction: column; width: min(480px, 100vw); height: 100%; background: radial-gradient(90% 40% at 100% 0%, rgba(194, 155, 94, .12), transparent 60%), linear-gradient(180deg, #1C1C20, #141416); border-left: 1px solid rgba(236, 232, 222, .1); box-shadow: -40px 0 100px -30px rgba(0, 0, 0, .8); }
+.rec-head { display: flex; align-items: flex-start; justify-content: space-between; padding: 26px 26px 18px; border-bottom: 1px solid rgba(236, 232, 222, .08); }
+.rec-head h3 { margin-top: 6px; font-size: 24px; font-weight: 700; }
+.rec-list { flex: 1; overflow: auto; padding: 18px 22px; display: grid; gap: 14px; align-content: start; }
+.rec-foot { display: flex; gap: 9px; padding: 16px 26px calc(18px + env(safe-area-inset-bottom)); font-size: 12px; line-height: 1.6; color: var(--mute); border-top: 1px solid rgba(236, 232, 222, .08); }
+.rec-foot svg { flex: none; width: 16px; height: 16px; margin-top: 1px; color: var(--accent); }
+
+.rec-empty { display: grid; justify-items: center; gap: 10px; padding: 70px 20px; text-align: center; }
+.rec-empty .ico { width: 64px; height: 64px; border-radius: 20px; display: grid; place-items: center; color: var(--accent); background: rgba(194, 155, 94, .1); border: 1px solid rgba(217, 184, 127, .22); margin-bottom: 6px; }
+.rec-empty .ico svg { width: 28px; height: 28px; }
+.rec-empty b { font-size: 17px; }
+.rec-empty p { font-size: 13.5px; color: var(--mute); }
+.rec-empty .btn { margin-top: 10px; }
+
+.ord { border-radius: 18px; padding: 18px; background: rgba(0, 0, 0, .24); border: 1px solid rgba(236, 232, 222, .08); animation: face-in .4s ease both; }
+.ord.is-new { border-color: rgba(217, 184, 127, .45); background: linear-gradient(180deg, rgba(194, 155, 94, .08), rgba(0, 0, 0, .2)); }
+.ord-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.ord-name { font-size: 16px; font-weight: 650; display: flex; align-items: center; gap: 8px; }
+.ord-name em { font-style: normal; font-family: var(--f-mono); font-size: 11px; font-weight: 500; color: var(--accent); padding: 1px 6px; border-radius: 5px; border: 1px solid rgba(221, 190, 133, .35); }
+.ord-name small { font-size: 13px; font-weight: 500; color: var(--mute); }
+.ord-st { flex: none; height: 24px; padding: 0 10px; border-radius: 999px; display: inline-flex; align-items: center; font-size: 12px; font-weight: 600; color: #F0B14E; background: rgba(201, 130, 23, .14); }
+.ord-st.s3 { color: #6CD3A2; background: rgba(47, 158, 110, .15); }
+.ord-amt { margin-top: 10px; display: flex; align-items: baseline; gap: 10px; }
+.ord-amt b { font-family: var(--f-head); font-size: 26px; font-weight: 700; letter-spacing: -.02em; color: #F0DDB4; font-variant-numeric: tabular-nums; }
+.ord-amt span { font-size: 12.5px; color: var(--mute); }
+.ord-steps { list-style: none; margin: 16px 0 14px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); }
+.ord-steps li { position: relative; display: grid; justify-items: center; gap: 7px; font-size: 11.5px; color: var(--mute); text-align: center; }
+.ord-steps li::before { content: ""; position: absolute; top: 6px; left: -50%; right: 50%; height: 2px; background: rgba(236, 232, 222, .1); }
+.ord-steps li:first-child::before { display: none; }
+.ord-steps li i { position: relative; z-index: 1; width: 14px; height: 14px; border-radius: 50%; background: #1C1C20; border: 2px solid rgba(236, 232, 222, .2); }
+.ord-steps li.done { color: var(--dim); }
+.ord-steps li.done i { background: #D9B87F; border-color: #D9B87F; }
+.ord-steps li.done::before, .ord-steps li.cur::before { background: #D9B87F; }
+.ord-steps li.cur { color: var(--text); font-weight: 600; }
+.ord-steps li.cur i { border-color: #D9B87F; box-shadow: 0 0 0 4px rgba(217, 184, 127, .18); }
+.ord-meta { margin-top: 10px; display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--mute); }
+.ord-act { margin-top: 14px; display: flex; gap: 8px; }
+.ord-act .btn { flex: 1; height: 40px; font-size: 13.5px; background: rgba(236, 232, 222, .06); border: 1px solid rgba(236, 232, 222, .12); }
+.ord-act .btn:hover, .bd-rec:hover { background: rgba(236, 232, 222, .1); }
+.bd-rec { height: 42px; background: rgba(236, 232, 222, .06); border: 1px solid rgba(236, 232, 222, .12); }
+.ord-del { height: 40px; padding: 0 14px; border-radius: 12px; font: inherit; font-size: 13px; color: var(--mute); background: none; border: 1px solid rgba(236, 232, 222, .1); cursor: pointer; }
+.ord-del:hover { color: #F09A86; border-color: rgba(240, 154, 134, .4); }
+
+@media (max-width: 760px) {
+  .rec-btn { width: 34px; height: 34px; padding: 0; justify-content: center; border-radius: 10px; }
+  .rec-btn span { display: none; }
+  .rec { margin: auto 0 0; height: fit-content; width: 100%; }
+  .rec[open] { animation: buy-up .34s cubic-bezier(.2, .8, .2, 1); }
+  .rec-card { width: 100vw; height: auto; max-height: 88vh; border-left: 0; border-top: 1px solid rgba(236, 232, 222, .1); border-radius: 22px 22px 0 0; }
+  .rec-head { padding: 22px 18px 16px; }
+  .rec-list { padding: 16px; }
+  .rec-foot { padding: 14px 18px calc(16px + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) { .rec[open], .ord, .bd-ok, .rec-n.pop { animation: none; } }
+@media (max-width: 760px) { .buy-card.is-done .buy-foot { position: static; margin-bottom: 0; padding-bottom: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; } }
+
+/* ---------- 下载需先下单 ---------- */
+.hero-actions .btn .dl-lock { width: 15px; height: 15px; margin-left: 2px; opacity: .55; }
+.dl-note { display: inline-flex; align-items: center; gap: 6px; margin-left: 14px; padding: 3px 10px 3px 8px; border-radius: 999px; font-size: 12.5px; color: var(--accent); background: rgba(194, 155, 94, .1); border: 1px solid rgba(217, 184, 127, .22); white-space: nowrap; }
+.dl-note .dl-lock { width: 13px; height: 13px; flex: none; }
+@media (max-width: 760px) { .hero-sys { flex-wrap: wrap; } .hero-sys .dl-note { margin: 8px 0 0; } }
+
+.gate { padding: 0; border: 0; background: transparent; color: var(--text); max-width: none; max-height: none; overflow: visible; }
+.gate::backdrop { background: rgba(6, 6, 7, .6); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.gate[open] { animation: buy-in .32s cubic-bezier(.2, .8, .2, 1); }
+.gate[open]::backdrop { animation: buy-fade .3s ease; }
+.gate-card { position: relative; width: min(440px, calc(100vw - 32px)); padding: 34px 30px 26px; border-radius: 24px; text-align: center;
+  background: radial-gradient(80% 50% at 50% 0%, rgba(194, 155, 94, .16), transparent 65%), linear-gradient(180deg, #1F1F23, #17171A);
+  border: 1px solid rgba(236, 232, 222, .1); box-shadow: 0 40px 100px -30px rgba(0, 0, 0, .8), inset 0 1px 0 rgba(255, 255, 255, .06); }
+.gate-x { position: absolute; top: 14px; right: 14px; }
+.gate-ico { display: inline-grid; place-items: center; width: 62px; height: 62px; border-radius: 20px; color: #E9CD98; background: linear-gradient(180deg, rgba(217, 184, 127, .2), rgba(217, 184, 127, .06)); border: 1px solid rgba(217, 184, 127, .3); box-shadow: 0 12px 30px -12px rgba(194, 155, 94, .5); }
+.gate-ico svg { width: 28px; height: 28px; }
+.gate-card h3 { margin-top: 18px; font-size: 22px; font-weight: 700; letter-spacing: -.01em; }
+.gate-sub { margin: 8px auto 0; max-width: 320px; font-size: 13.5px; line-height: 1.65; color: var(--mute); }
+.gate-steps { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+.gate-steps li { position: relative; display: grid; justify-items: center; gap: 4px; padding: 14px 6px 12px; border-radius: 14px; background: rgba(0, 0, 0, .24); border: 1px solid rgba(236, 232, 222, .07); }
+.gate-steps i { font-style: normal; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #17130C; background: #D9B87F; margin-bottom: 4px; }
+.gate-steps b { font-size: 13.5px; font-weight: 650; }
+.gate-steps span { font-size: 11.5px; color: var(--mute); line-height: 1.45; }
+.gate-act { margin-top: 22px; display: grid; gap: 10px; }
+.gate-act .btn { height: 48px; font-size: 15px; }
+.gate-act .gate-rec { background: rgba(236, 232, 222, .06); border: 1px solid rgba(236, 232, 222, .12); }
+.gate-act .gate-rec[hidden] { display: none; }
+@media (max-width: 420px) { .gate-card { padding: 30px 18px 20px; } .gate-steps { gap: 6px; } .gate-steps span { display: none; } }
+
+/* 购买记录里的下载区 */
+.ord-dl { margin-top: 12px; display: flex; gap: 8px; padding: 11px 13px; border-radius: 12px; font-size: 12.5px; line-height: 1.6; color: var(--mute); background: rgba(236, 232, 222, .03); border: 1px dashed rgba(236, 232, 222, .14); }
+.ord-dl svg { flex: none; width: 15px; height: 15px; margin-top: 2px; color: var(--accent); }
+.ord-dl.is-ready { color: var(--dim); background: rgba(194, 155, 94, .08); border: 1px solid rgba(217, 184, 127, .28); }
+.hero-dl-tip { margin-top: 12px; }
+.hero-dl-tip .dl-note { margin-left: 0 !important; }
+
+/* 3 / 12 个月折扣：原价 + 折扣标签单独一行，暗底上清晰 */
+.pcard-price { flex-wrap: wrap; row-gap: 10px; }
+.pcard-price .unit { white-space: nowrap; }
+.pcard-price .save { flex-basis: 100%; display: flex; align-items: center; gap: 10px; }
+.pcard-price .save .was { margin-left: 0; font-size: 13.5px; color: var(--mute); text-decoration-color: rgba(236, 232, 222, .45); }
+.pcard-price .off {
+  align-self: center; height: 26px; padding: 0 11px; display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; white-space: nowrap;
+  font-size: 12.5px; font-weight: 600; color: #8FE3BA; background: rgba(47, 158, 110, .16); border: 1px solid rgba(108, 211, 162, .38);
+}
+.pcard-price .off b { font-weight: 750; color: #B4F0D2; letter-spacing: .02em; }
+.pcard-price .off i { width: 1px; height: 11px; background: rgba(108, 211, 162, .4); }
+.pcard-price .off.is-first { color: var(--dim); font-weight: 500; background: rgba(236, 232, 222, .05); border-color: rgba(236, 232, 222, .12); }
+.pcard-renew { min-height: 3.3em; }
+
+/* ---------- 更新日志 ---------- */
+.clog { position: relative; display: grid; gap: 14px; }
+.clog::before { content: ""; position: absolute; left: 168px; top: 30px; bottom: 30px; width: 1px; background: linear-gradient(180deg, rgba(217, 184, 127, .5), rgba(236, 232, 222, .08)); }
+.clog-item { position: relative; display: grid; grid-template-columns: 168px 1fr; }
+.clog-meta { display: grid; align-content: start; justify-items: start; gap: 6px; padding: 26px 24px 0 0; }
+.clog-ver { font-family: var(--f-mono); font-size: 17px; font-weight: 600; letter-spacing: .02em; color: var(--text); }
+.clog-date { font-family: var(--f-mono); font-size: 12.5px; color: var(--mute); }
+.clog-new { margin-top: 4px; height: 22px; padding: 0 9px; border-radius: 999px; display: inline-flex; align-items: center; font-size: 11.5px; font-weight: 650; color: #17130C; background: linear-gradient(180deg, #E2C48E, #C29B5E); }
+.clog-body { position: relative; margin-left: 28px; padding: 22px 26px 22px; border-radius: 18px; background: #1A1A1D; border: 1px solid rgba(236, 232, 222, .09); transition: border-color .25s, background .25s; }
+.clog-body::before { content: ""; position: absolute; left: -33px; top: 30px; width: 11px; height: 11px; border-radius: 50%; background: #0E0E10; border: 2px solid rgba(236, 232, 222, .28); }
+.clog-item.is-latest .clog-body { background: linear-gradient(180deg, rgba(194, 155, 94, .08), rgba(26, 26, 29, 1) 60%); border-color: rgba(217, 184, 127, .3); }
+.clog-item.is-latest .clog-body::before { background: #D9B87F; border-color: #D9B87F; box-shadow: 0 0 0 5px rgba(217, 184, 127, .16); }
+.clog-body:hover { border-color: rgba(217, 184, 127, .4); }
+.clog-body h3 { font-size: 18px; font-weight: 700; letter-spacing: -.005em; }
+.clog-body ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+.clog-body li { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: baseline; font-size: 14.5px; line-height: 1.7; color: var(--dim); }
+.clog .t { height: 22px; padding: 0 8px; border-radius: 6px; display: inline-flex; align-items: center; font-size: 12px; font-weight: 650; white-space: nowrap; transform: translateY(-1px); }
+.clog .t.add { color: #8FE3BA; background: rgba(47, 158, 110, .16); border: 1px solid rgba(108, 211, 162, .3); }
+.clog .t.imp { color: #E9CD98; background: rgba(194, 155, 94, .14); border: 1px solid rgba(217, 184, 127, .3); }
+.clog .t.fix { color: #A9C2FF; background: rgba(91, 130, 246, .14); border: 1px solid rgba(143, 169, 255, .3); }
+@media (max-width: 760px) {
+  .clog::before { left: 5px; top: 8px; bottom: 8px; }
+  .clog-item { grid-template-columns: 1fr; padding-left: 26px; }
+  .clog-meta { grid-auto-flow: column; justify-content: start; align-items: center; gap: 10px; padding: 0 0 10px; }
+  .clog-new { margin-top: 0; }
+  .clog-body { margin-left: 0; padding: 18px; }
+  .clog-body::before { left: -26px; top: -26px; }
+  .clog-body li { grid-template-columns: 1fr; gap: 6px; }
+  .clog .t { justify-self: start; }
+}
 </style>
 </head>
 <body>
@@ -2686,6 +2970,10 @@ button:focus-visible {
       <div class="topbar-right">
         <!-- 「我的」只在登录后显示 -->
         <a class="btn btn-quiet" href="#/me" data-route="/me" hidden>我的</a>
+        <button class="rec-btn" id="recBtn" type="button" aria-label="购买记录">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3.5h12v17l-2.4-1.6-2.4 1.6-1.2-.8-1.2.8-2.4-1.6L6 20.5v-17Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8.5h6M9 12h6M9 15.5h3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>购买记录</span><i class="rec-n" hidden>0</i>
+        </button>
         <a class="btn btn-accent" href="#/shop" data-route="/shop">立即下单</a>
       </div>
     </div>
@@ -2719,13 +3007,15 @@ button:focus-visible {
         </ul>
 
         <div class="hero-actions" data-reveal style="--d:240ms">
-          <a class="btn btn-accent btn-lg" href="https://github.com/litongdegithub/nexa/releases/latest/download/Nexa-macOS.dmg">
+          <a class="btn btn-accent btn-lg" href="#/shop" data-dl="mac">
             <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.9c0-2 1.6-3 1.7-3-.9-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.3 2-1.4 2.5-.4 6.1 1 8.1.7 1 1.5 2.1 2.5 2 1-.1 1.4-.7 2.6-.7s1.6.6 2.6.6c1.1 0 1.8-1 2.5-2 .8-1.2 1.1-2.3 1.1-2.4-.1 0-2.2-.9-2.2-3.4ZM14.5 6.9c.6-.7 1-1.7.9-2.7-.9 0-2 .6-2.6 1.3-.6.6-1 1.6-.9 2.6 1 .1 2-.5 2.6-1.2Z"/></svg>
             下载 macOS 版
+            <svg class="dl-lock" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.4" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
           </a>
-          <a class="btn btn-ghost btn-lg" href="https://github.com/litongdegithub/nexa/releases/latest/download/Nexa-Windows.zip">
+          <a class="btn btn-ghost btn-lg" href="#/shop" data-dl="win">
             <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 4.6l7.6-1v8.1H3V4.6Zm0 14.8l7.6 1v-8H3v7Zm8.5 1.2L21 22V12.5h-9.5v8.1Zm0-17.2v9.4H21V2l-9.5.4Z"/></svg>
             下载 Windows 版
+            <svg class="dl-lock" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.4" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
           </a>
           <a class="link-arrow" href="#/shop">看价格
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13m0 0-5.2-5.2M18 12l-5.2 5.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -2737,6 +3027,7 @@ button:focus-visible {
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 4.6l7.6-1v8.1H3V4.6Zm0 14.8l7.6 1v-8H3v7Zm8.5 1.2L21 22V12.5h-9.5v8.1Zm0-17.2v9.4H21V2l-9.5.4Z"/></svg>
           <span class="sys-list"><span class="nw">macOS（Apple 芯片 / Intel）</span><span class="sep"> · </span><span class="nw">Windows 10 / 11（64 位）</span></span>
         </div>
+        <p class="hero-dl-tip" data-reveal style="--d:320ms"><span class="dl-note"><svg class="dl-lock" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.4" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>下单付款后，联系客服获取安装包</span></p>
 
         <dl class="stats" data-reveal style="--d:360ms">
           <div>
@@ -2942,7 +3233,7 @@ button:focus-visible {
         </article>
         <article class="step" data-reveal style="--d:60ms">
           <div class="step-head"><span class="step-n">2</span><b>下载安装包</b></div>
-          <p>付款后在订单页下载 Mac 或 Windows 安装包，双击安装，按提示输一次电脑开机密码。</p>
+          <p>付款成功后，在线客服会把 Mac 或 Windows 安装包发给你（页面不提供下载），双击安装，按提示输一次电脑开机密码。</p>
         </article>
         <article class="step" data-reveal style="--d:120ms">
           <div class="step-head"><span class="step-n">3</span><b>联系在线客服</b></div>
@@ -2998,7 +3289,7 @@ button:focus-visible {
             <span class="face-peek" aria-hidden="true">按月</span>
             <div class="pcard-top"><b>个人版</b><span class="chip">Solo</span><span class="pcard-period">按月</span></div>
             <p class="pcard-gift is-solo"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.2 5 6v5.6c0 4.3 3 7.6 7 9.2 4-1.6 7-4.9 7-9.2V6l-7-2.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.8 12.2 2.2 2.2 4.2-4.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="g-word">享</span><span class="g-text">入门首选，一人独享整条线路</span><svg class="g-swash" viewBox="0 0 160 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7C40 2 92 1.5 158 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></p>
-            <div class="pcard-price"><span class="cur">¥</span><span class="num">499</span><span class="unit">首月</span></div>
+            <div class="pcard-price"><span class="cur">¥</span><span class="num">499</span><span class="unit">首月</span><span class="save"><span class="off is-first">含服务器与住宅 IP 采购开通</span></span></div>
             <p class="pcard-renew">之后每月续费 <b>¥150</b></p>
             <p class="pcard-desc">**一台专属服务器 + 一个海外住宅 IP。**只给你一个人用，**附带永久防封工具**。</p>
             <dl class="rows"><div><dt>专属服务器</dt><dd>1 台</dd></div><div><dt>海外住宅 IP</dt><dd>1 个 · 独享</dd></div><div><dt>永久防封工具</dt><dd class="yes">包含</dd></div><div><dt>开通方式</dt><dd>付款后联系客服专人采购</dd></div></dl>
@@ -3011,7 +3302,7 @@ button:focus-visible {
             <span class="face-peek" aria-hidden="true">3 个月<i>95 折</i></span>
             <div class="pcard-top"><b>个人版</b><span class="chip">Solo</span><span class="pcard-period">3 个月</span></div>
             <p class="pcard-gift is-solo"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.2 5 6v5.6c0 4.3 3 7.6 7 9.2 4-1.6 7-4.9 7-9.2V6l-7-2.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.8 12.2 2.2 2.2 4.2-4.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="g-word">享</span><span class="g-text">入门首选，一人独享整条线路</span><svg class="g-swash" viewBox="0 0 160 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7C40 2 92 1.5 158 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></p>
-            <div class="pcard-price"><span class="cur">¥</span><span class="num">759</span><span class="unit">/ 3 个月</span><s class="was">¥799</s><span class="off">95 折</span></div>
+            <div class="pcard-price"><span class="cur">¥</span><span class="num">759</span><span class="unit">/ 3 个月</span><span class="save"><s class="was">¥799</s><span class="off"><b>95 折</b><i></i>省 ¥40</span></span></div>
             <p class="pcard-renew">首月 ¥499 + 续费 2 个月 × ¥150，再打 95 折 · 折合每月约 <b>¥253</b></p>
             <p class="pcard-desc">**一台专属服务器 + 一个海外住宅 IP。**只给你一个人用，**附带永久防封工具**。</p>
             <dl class="rows"><div><dt>专属服务器</dt><dd>1 台</dd></div><div><dt>海外住宅 IP</dt><dd>1 个 · 独享</dd></div><div><dt>永久防封工具</dt><dd class="yes">包含</dd></div><div><dt>开通方式</dt><dd>付款后联系客服专人采购</dd></div></dl>
@@ -3024,7 +3315,7 @@ button:focus-visible {
             <span class="face-peek" aria-hidden="true">12 个月<i>95 折</i></span>
             <div class="pcard-top"><b>个人版</b><span class="chip">Solo</span><span class="pcard-period">12 个月</span></div>
             <p class="pcard-gift is-solo"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.2 5 6v5.6c0 4.3 3 7.6 7 9.2 4-1.6 7-4.9 7-9.2V6l-7-2.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.8 12.2 2.2 2.2 4.2-4.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="g-word">享</span><span class="g-text">入门首选，一人独享整条线路</span><svg class="g-swash" viewBox="0 0 160 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7C40 2 92 1.5 158 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></p>
-            <div class="pcard-price"><span class="cur">¥</span><span class="num">2,042</span><span class="unit">/ 12 个月</span><s class="was">¥2,149</s><span class="off">95 折</span></div>
+            <div class="pcard-price"><span class="cur">¥</span><span class="num">2,042</span><span class="unit">/ 12 个月</span><span class="save"><s class="was">¥2,149</s><span class="off"><b>95 折</b><i></i>省 ¥107</span></span></div>
             <p class="pcard-renew">首月 ¥499 + 续费 11 个月 × ¥150，再打 95 折 · 折合每月约 <b>¥170</b></p>
             <p class="pcard-desc">**一台专属服务器 + 一个海外住宅 IP。**只给你一个人用，**附带永久防封工具**。</p>
             <dl class="rows"><div><dt>专属服务器</dt><dd>1 台</dd></div><div><dt>海外住宅 IP</dt><dd>1 个 · 独享</dd></div><div><dt>永久防封工具</dt><dd class="yes">包含</dd></div><div><dt>开通方式</dt><dd>付款后联系客服专人采购</dd></div></dl>
@@ -3041,7 +3332,7 @@ button:focus-visible {
             <span class="face-peek" aria-hidden="true">按月</span>
             <span class="pcard-tag">主推</span><div class="pcard-top"><b>专业版</b><span class="chip">PRO</span><span class="pcard-period">按月</span></div>
             <p class="pcard-gift"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11.5" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 13h17M12 9v11.5M12 9c-1.2-3.4-5.6-4.2-5.6-1.6C6.4 9 12 9 12 9Zm0 0c1.2-3.4 5.6-4.2 5.6-1.6C17.6 9 12 9 12 9Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="g-word">赠</span><span class="g-text">独立干净新邮箱</span><svg class="g-swash" viewBox="0 0 160 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7C40 2 92 1.5 158 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></p>
-            <div class="pcard-price"><span class="cur">¥</span><span class="num">699</span><span class="unit">首月</span></div>
+            <div class="pcard-price"><span class="cur">¥</span><span class="num">699</span><span class="unit">首月</span><span class="save"><span class="off is-first">含服务器与住宅 IP 采购开通</span></span></div>
             <p class="pcard-renew">之后每月续费 <b>¥250</b></p>
             <p class="pcard-desc">服务器换成**高配**，住宅 IP 享有**更高带宽**，服务器和住宅 IP 都有**专人维护**，附带永久防封工具。</p>
             <dl class="rows"><div><dt>专属服务器</dt><dd class="yes">1 台 · 高配</dd></div><div><dt>海外住宅 IP</dt><dd class="yes">1 个 · 更高带宽</dd></div><div><dt>专人维护</dt><dd class="yes">服务器与住宅 IP</dd></div><div><dt>永久防封工具</dt><dd class="yes">包含</dd></div><div><dt>赠送</dt><dd class="yes">独立干净新邮箱</dd></div><div><dt>开通方式</dt><dd>付款后联系客服专人采购</dd></div></dl>
@@ -3054,7 +3345,7 @@ button:focus-visible {
             <span class="face-peek" aria-hidden="true">3 个月<i>95 折</i></span>
             <span class="pcard-tag">主推</span><div class="pcard-top"><b>专业版</b><span class="chip">PRO</span><span class="pcard-period">3 个月</span></div>
             <p class="pcard-gift"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11.5" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 13h17M12 9v11.5M12 9c-1.2-3.4-5.6-4.2-5.6-1.6C6.4 9 12 9 12 9Zm0 0c1.2-3.4 5.6-4.2 5.6-1.6C17.6 9 12 9 12 9Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="g-word">赠</span><span class="g-text">独立干净新邮箱</span><svg class="g-swash" viewBox="0 0 160 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7C40 2 92 1.5 158 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></p>
-            <div class="pcard-price"><span class="cur">¥</span><span class="num">1,139</span><span class="unit">/ 3 个月</span><s class="was">¥1,199</s><span class="off">95 折</span></div>
+            <div class="pcard-price"><span class="cur">¥</span><span class="num">1,139</span><span class="unit">/ 3 个月</span><span class="save"><s class="was">¥1,199</s><span class="off"><b>95 折</b><i></i>省 ¥60</span></span></div>
             <p class="pcard-renew">首月 ¥699 + 续费 2 个月 × ¥250，再打 95 折 · 折合每月约 <b>¥380</b></p>
             <p class="pcard-desc">服务器换成**高配**，住宅 IP 享有**更高带宽**，服务器和住宅 IP 都有**专人维护**，附带永久防封工具。</p>
             <dl class="rows"><div><dt>专属服务器</dt><dd class="yes">1 台 · 高配</dd></div><div><dt>海外住宅 IP</dt><dd class="yes">1 个 · 更高带宽</dd></div><div><dt>专人维护</dt><dd class="yes">服务器与住宅 IP</dd></div><div><dt>永久防封工具</dt><dd class="yes">包含</dd></div><div><dt>赠送</dt><dd class="yes">独立干净新邮箱</dd></div><div><dt>开通方式</dt><dd>付款后联系客服专人采购</dd></div></dl>
@@ -3067,7 +3358,7 @@ button:focus-visible {
             <span class="face-peek" aria-hidden="true">12 个月<i>95 折</i></span>
             <span class="pcard-tag">主推</span><div class="pcard-top"><b>专业版</b><span class="chip">PRO</span><span class="pcard-period">12 个月</span></div>
             <p class="pcard-gift"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11.5" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 13h17M12 9v11.5M12 9c-1.2-3.4-5.6-4.2-5.6-1.6C6.4 9 12 9 12 9Zm0 0c1.2-3.4 5.6-4.2 5.6-1.6C17.6 9 12 9 12 9Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="g-word">赠</span><span class="g-text">独立干净新邮箱</span><svg class="g-swash" viewBox="0 0 160 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7C40 2 92 1.5 158 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></p>
-            <div class="pcard-price"><span class="cur">¥</span><span class="num">3,277</span><span class="unit">/ 12 个月</span><s class="was">¥3,449</s><span class="off">95 折</span></div>
+            <div class="pcard-price"><span class="cur">¥</span><span class="num">3,277</span><span class="unit">/ 12 个月</span><span class="save"><s class="was">¥3,449</s><span class="off"><b>95 折</b><i></i>省 ¥172</span></span></div>
             <p class="pcard-renew">首月 ¥699 + 续费 11 个月 × ¥250，再打 95 折 · 折合每月约 <b>¥273</b></p>
             <p class="pcard-desc">服务器换成**高配**，住宅 IP 享有**更高带宽**，服务器和住宅 IP 都有**专人维护**，附带永久防封工具。</p>
             <dl class="rows"><div><dt>专属服务器</dt><dd class="yes">1 台 · 高配</dd></div><div><dt>海外住宅 IP</dt><dd class="yes">1 个 · 更高带宽</dd></div><div><dt>专人维护</dt><dd class="yes">服务器与住宅 IP</dd></div><div><dt>永久防封工具</dt><dd class="yes">包含</dd></div><div><dt>赠送</dt><dd class="yes">独立干净新邮箱</dd></div><div><dt>开通方式</dt><dd>付款后联系客服专人采购</dd></div></dl>
@@ -3084,7 +3375,7 @@ button:focus-visible {
             <span class="face-peek" aria-hidden="true">按月</span>
             <div class="pcard-top"><b>顶级版</b><span class="chip">Max</span><span class="pcard-period">按月</span></div>
             <p class="pcard-gift"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11.5" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 13h17M12 9v11.5M12 9c-1.2-3.4-5.6-4.2-5.6-1.6C6.4 9 12 9 12 9Zm0 0c1.2-3.4 5.6-4.2 5.6-1.6C17.6 9 12 9 12 9Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="g-word">赠</span><span class="g-text">独立干净新邮箱</span><svg class="g-swash" viewBox="0 0 160 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7C40 2 92 1.5 158 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></p>
-            <div class="pcard-price"><span class="cur">¥</span><span class="num">999</span><span class="unit">首月</span></div>
+            <div class="pcard-price"><span class="cur">¥</span><span class="num">999</span><span class="unit">首月</span><span class="save"><span class="off is-first">含服务器与住宅 IP 采购开通</span></span></div>
             <p class="pcard-renew">之后每月续费 <b>¥550</b></p>
             <p class="pcard-desc">在专业版的基础上，服务器配置再升级：**最低 8 核 8G、64G 存储**，同样专人维护，附带永久防封工具。</p>
             <dl class="rows"><div><dt>专属服务器</dt><dd class="yes">8 核 8G · 64G 存储起</dd></div><div><dt>海外住宅 IP</dt><dd class="yes">1 个 · 更高带宽</dd></div><div><dt>专人维护</dt><dd class="yes">服务器与住宅 IP</dd></div><div><dt>永久防封工具</dt><dd class="yes">包含</dd></div><div><dt>赠送</dt><dd class="yes">独立干净新邮箱</dd></div><div><dt>开通方式</dt><dd>付款后联系客服专人采购</dd></div></dl>
@@ -3097,7 +3388,7 @@ button:focus-visible {
             <span class="face-peek" aria-hidden="true">3 个月<i>95 折</i></span>
             <div class="pcard-top"><b>顶级版</b><span class="chip">Max</span><span class="pcard-period">3 个月</span></div>
             <p class="pcard-gift"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11.5" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 13h17M12 9v11.5M12 9c-1.2-3.4-5.6-4.2-5.6-1.6C6.4 9 12 9 12 9Zm0 0c1.2-3.4 5.6-4.2 5.6-1.6C17.6 9 12 9 12 9Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="g-word">赠</span><span class="g-text">独立干净新邮箱</span><svg class="g-swash" viewBox="0 0 160 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7C40 2 92 1.5 158 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></p>
-            <div class="pcard-price"><span class="cur">¥</span><span class="num">1,994</span><span class="unit">/ 3 个月</span><s class="was">¥2,099</s><span class="off">95 折</span></div>
+            <div class="pcard-price"><span class="cur">¥</span><span class="num">1,994</span><span class="unit">/ 3 个月</span><span class="save"><s class="was">¥2,099</s><span class="off"><b>95 折</b><i></i>省 ¥105</span></span></div>
             <p class="pcard-renew">首月 ¥999 + 续费 2 个月 × ¥550，再打 95 折 · 折合每月约 <b>¥665</b></p>
             <p class="pcard-desc">在专业版的基础上，服务器配置再升级：**最低 8 核 8G、64G 存储**，同样专人维护，附带永久防封工具。</p>
             <dl class="rows"><div><dt>专属服务器</dt><dd class="yes">8 核 8G · 64G 存储起</dd></div><div><dt>海外住宅 IP</dt><dd class="yes">1 个 · 更高带宽</dd></div><div><dt>专人维护</dt><dd class="yes">服务器与住宅 IP</dd></div><div><dt>永久防封工具</dt><dd class="yes">包含</dd></div><div><dt>赠送</dt><dd class="yes">独立干净新邮箱</dd></div><div><dt>开通方式</dt><dd>付款后联系客服专人采购</dd></div></dl>
@@ -3110,7 +3401,7 @@ button:focus-visible {
             <span class="face-peek" aria-hidden="true">12 个月<i>95 折</i></span>
             <div class="pcard-top"><b>顶级版</b><span class="chip">Max</span><span class="pcard-period">12 个月</span></div>
             <p class="pcard-gift"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11.5" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 13h17M12 9v11.5M12 9c-1.2-3.4-5.6-4.2-5.6-1.6C6.4 9 12 9 12 9Zm0 0c1.2-3.4 5.6-4.2 5.6-1.6C17.6 9 12 9 12 9Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="g-word">赠</span><span class="g-text">独立干净新邮箱</span><svg class="g-swash" viewBox="0 0 160 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7C40 2 92 1.5 158 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></p>
-            <div class="pcard-price"><span class="cur">¥</span><span class="num">6,697</span><span class="unit">/ 12 个月</span><s class="was">¥7,049</s><span class="off">95 折</span></div>
+            <div class="pcard-price"><span class="cur">¥</span><span class="num">6,697</span><span class="unit">/ 12 个月</span><span class="save"><s class="was">¥7,049</s><span class="off"><b>95 折</b><i></i>省 ¥352</span></span></div>
             <p class="pcard-renew">首月 ¥999 + 续费 11 个月 × ¥550，再打 95 折 · 折合每月约 <b>¥558</b></p>
             <p class="pcard-desc">在专业版的基础上，服务器配置再升级：**最低 8 核 8G、64G 存储**，同样专人维护，附带永久防封工具。</p>
             <dl class="rows"><div><dt>专属服务器</dt><dd class="yes">8 核 8G · 64G 存储起</dd></div><div><dt>海外住宅 IP</dt><dd class="yes">1 个 · 更高带宽</dd></div><div><dt>专人维护</dt><dd class="yes">服务器与住宅 IP</dd></div><div><dt>永久防封工具</dt><dd class="yes">包含</dd></div><div><dt>赠送</dt><dd class="yes">独立干净新邮箱</dd></div><div><dt>开通方式</dt><dd>付款后联系客服专人采购</dd></div></dl>
@@ -3123,61 +3414,6 @@ button:focus-visible {
 
       </div>
 
-      <!-- 对比条 -->
-      <p class="compare-hint" aria-hidden="true">左右滑动查看三个版本 →</p>
-      <div class="compare" data-reveal>
-        <div class="compare-inner">
-          <div class="h">能力</div>
-          <div class="h">个人版</div>
-          <div class="h hl">专业版 PRO</div>
-          <div class="h">顶级版</div>
-
-          <div>独享专属服务器</div>
-          <div class="yes">✓</div>
-          <div class="yes">✓ 高配</div>
-          <div class="yes">✓ 8 核 8G · 64G 起</div>
-
-          <div>独享海外住宅 IP</div>
-          <div class="yes">1 个</div>
-          <div class="yes">1 个 · 更高带宽</div>
-          <div class="yes">1 个 · 更高带宽</div>
-
-          <div>专人维护服务器与 IP</div>
-          <div class="no">—</div>
-          <div class="yes">✓</div>
-          <div class="yes">✓</div>
-
-          <div>永久防封工具</div>
-          <div class="yes">✓</div>
-          <div class="yes">✓</div>
-          <div class="yes">✓</div>
-
-          <div>赠送独立干净新邮箱</div>
-          <div class="no">—</div>
-          <div class="yes">✓</div>
-          <div class="yes">✓</div>
-
-          <div>断线保护</div>
-          <div class="yes">✓</div>
-          <div class="yes">✓</div>
-          <div class="yes">✓</div>
-
-          <div>34 项完整性自检</div>
-          <div class="yes">✓</div>
-          <div class="yes">✓</div>
-          <div class="yes">✓</div>
-
-          <div>首月 / 之后每月</div>
-          <div>¥499 / ¥150</div>
-          <div>¥699 / ¥250</div>
-          <div>¥999 / ¥550</div>
-
-          <div>一次买 3 个月 / 12 个月</div>
-          <div class="yes">95 折</div>
-          <div class="yes">95 折</div>
-          <div class="yes">95 折</div>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -3225,7 +3461,7 @@ button:focus-visible {
     </div>
   </section>
 
-  <!-- ============ 05 更新与公告 ============ -->
+  <!-- ============ 05 更新日志 ============ -->
   <section class="section" id="notice">
     <div class="shell">
       <div class="sec-rule" data-reveal>
@@ -3237,38 +3473,149 @@ button:focus-visible {
       <div class="sec-head">
         <div>
           <span class="sec-icon" data-reveal>
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 9.5v5h3l6 4V5.5l-6 4h-3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M17 9a4.2 4.2 0 0 1 0 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M19.5 4.5v3.5H16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8.2V12l2.6 1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </span>
-          <h2 class="sec-title" data-reveal style="--d:60ms">更新与公告</h2>
+          <h2 class="sec-title" data-reveal style="--d:60ms">更新日志</h2>
         </div>
-        <p class="sec-lead" data-reveal style="--d:120ms">版本更新和重要说明，最新的在最上面。</p>
+        <p class="sec-lead" data-reveal style="--d:120ms">每次版本更新的内容都在这里，最新的在最上面。</p>
       </div>
 
-      <div class="notice-grid">
-        <article class="notice" data-reveal>
-          <div class="meta">
-            <span class="kind">重要</span>
-            <span>2026.12.02</span>
+      <!--
+        以后每次更新：复制下面一整段 <article class="clog-item">…</article>，粘贴到最上面，
+        改版本号、日期、标题和条目；把旧的那条里的 is-latest 和「最新」标签删掉。
+        条目类型：<span class="t add">新增</span> / <span class="t imp">优化</span> / <span class="t fix">修复</span>
+      -->
+      <div class="clog">
+        <article class="clog-item is-latest" data-reveal>
+          <div class="clog-meta">
+            <span class="clog-ver">v1.0.22</span>
+            <span class="clog-date">2026.12.02</span>
+            <span class="clog-new">最新</span>
           </div>
-          <div>
-            <b>1.0.22 发布：配置支持迁移</b>
-            <p>换电脑不用重新配置了。在旧电脑「我的 → 设备」里点「迁移配置」，导出一次迁移包，在新电脑导入即可，服务器和住宅 IP 保持不变。迁移包只含连接配置，不含任何访问记录。</p>
-          </div>
-        </article>
-
-        <article class="notice" data-reveal style="--d:60ms">
-          <div class="meta">
-            <span class="kind">说明</span>
-            <span>2026.11.18</span>
-          </div>
-          <div>
-            <b>关于日志：服务器不记录访问内容</b>
-            <p>你的专属服务器不写访问日志，我们也查不到你访问过什么。连接出问题时请在客户端里提工单，自检结果能帮我们定位问题，但里面不含任何访问内容。</p>
+          <div class="clog-body">
+            <h3>配置支持迁移</h3>
+            <ul>
+              <li><span class="t add">新增</span>换电脑不用重新配置：在旧电脑「我的 → 设备」里点「迁移配置」导出迁移包，在新电脑导入即可，服务器和住宅 IP 保持不变。</li>
+              <li><span class="t imp">说明</span>迁移包只含连接配置，不含任何访问记录。</li>
+            </ul>
           </div>
         </article>
       </div>
     </div>
   </section>
+
+    <!-- ============ 购买弹窗 ============ -->
+  <dialog class="buy" id="buy" aria-labelledby="buyTitle">
+    <form class="buy-card" method="dialog" novalidate>
+      <header class="buy-head">
+        <div>
+          <p class="buy-eyebrow">确认订单</p>
+          <h3 id="buyTitle"><span data-b="name">专业版</span><em data-b="chip">PRO</em></h3>
+        </div>
+        <button class="buy-x" type="button" data-close aria-label="关闭">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+
+      <div class="buy-body">
+        <section class="buy-plan">
+          <div class="buy-seg" role="radiogroup" aria-label="购买时长">
+            <span class="buy-seg-thumb" aria-hidden="true"></span>
+            <button type="button" role="radio" data-p="0">按月</button>
+            <button type="button" role="radio" data-p="1">3 个月<i>95 折</i></button>
+            <button type="button" role="radio" data-p="2">12 个月<i>95 折</i></button>
+          </div>
+          <dl class="buy-lines" data-b="lines"></dl>
+          <ul class="buy-incl" data-b="incl"></ul>
+        </section>
+
+        <div class="buy-side">
+
+
+        <fieldset class="buy-pay">
+          <legend class="buy-label">付款方式</legend>
+          <label class="pay-opt">
+            <input type="radio" name="pay" value="支付宝" checked>
+            <span class="pay-ico ali" aria-hidden="true">支</span>
+            <span class="pay-name">支付宝</span>
+            <span class="pay-dot" aria-hidden="true"></span>
+          </label>
+          <label class="pay-opt">
+            <input type="radio" name="pay" value="微信支付">
+            <span class="pay-ico wx" aria-hidden="true">微</span>
+            <span class="pay-name">微信支付</span>
+            <span class="pay-dot" aria-hidden="true"></span>
+          </label>
+        </fieldset>
+
+      <footer class="buy-foot">
+        <div class="buy-total">
+          <span>应付</span>
+          <div><s data-b="was"></s><b data-b="total">¥699</b></div>
+        </div>
+        <p class="buy-save" data-b="save"></p>
+        <button class="btn btn-accent btn-block buy-go" type="submit" data-b="go">支付宝付款 ¥699</button>
+        <p class="buy-next">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 18.5V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H8.5L5 18.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          付款后点右下角「在线客服」发送订单号，专人为你采购配置服务器和住宅 IP。到期不续费即停止，不会自动扣款。
+        </p>
+        <div class="buy-done" hidden>
+          <div class="bd-top">
+            <span class="bd-ok" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 12.5 10 16.5 18 7.5" fill="none" stroke="#0E1F17" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div><b>订单已生成</b><span>已记入「购买记录」</span></div>
+          </div>
+          <div class="bd-no"><span>订单号</span><code data-b="no"></code><button class="copy-no" type="button">复制</button></div>
+          <p class="bd-note">支付通道还没接入，这是样稿，不会真的扣款。接入后会先跳到付款页，付款成功再记录。</p>
+          <button class="btn btn-quiet btn-block bd-rec" type="button">查看购买记录</button>
+        </div>
+      </footer>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ============ 购买记录 ============ -->
+  <dialog class="rec" id="rec" aria-labelledby="recTitle">
+    <div class="rec-card">
+      <header class="rec-head">
+        <div>
+          <p class="buy-eyebrow">我的订单</p>
+          <h3 id="recTitle">购买记录</h3>
+        </div>
+        <button class="buy-x" type="button" data-close aria-label="关闭">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+      <div class="rec-list" data-r="list"></div>
+      <footer class="rec-foot">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 11v5M12 8h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span>记录保存在这台设备的浏览器里，换设备或清除浏览器数据后会看不到。开通进度以客服通知为准。</span>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- ============ 下载拦截 ============ -->
+  <dialog class="gate" id="gate" aria-labelledby="gateTitle">
+    <div class="gate-card">
+      <button class="buy-x gate-x" type="button" data-close aria-label="关闭">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <span class="gate-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><rect x="5" y="10.5" width="14" height="10" rx="2.4" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="15.4" r="1.3" fill="currentColor"/></svg>
+      </span>
+      <h3 id="gateTitle">下单后才能获取<span data-g="os"> macOS 版</span></h3>
+      <p class="gate-sub">页面不提供直接下载。付款成功后，客服会把安装包发给你，并 1 对 1 指导安装。</p>
+      <ol class="gate-steps">
+        <li><i>1</i><b>选版本下单</b><span>个人版 / 专业版 / 顶级版</span></li>
+        <li><i>2</i><b>付款成功</b><span>支付宝或微信</span></li>
+        <li><i>3</i><b>客服发安装包</b><span>macOS 和 Windows 都有</span></li>
+      </ol>
+      <div class="gate-act">
+        <a class="btn btn-accent btn-block" href="#/shop" data-g="shop">去选版本</a>
+        <button class="btn btn-quiet btn-block gate-rec" type="button" data-g="rec" hidden>查看购买记录</button>
+      </div>
+    </div>
+  </dialog>
 
   <!-- ============ 页脚 ============ -->
   <footer class="footer">
@@ -3645,7 +3992,7 @@ button:focus-visible {
   /* ---------- 9. 按钮占位反馈 ---------- */
   document.querySelectorAll('.btn').forEach((btn) => {
     btn.addEventListener('click', () => {
-      if (btn.dataset.noop) return;
+      if (btn.dataset.noop || btn.dataset.dl || btn.closest('.pstack') || btn.closest('.buy') || btn.closest('.gate')) return;
       btn.dataset.noop = '1';
       const origin = btn.textContent;
       const isBuy = /购买|开通|下载|登录|注册/.test(origin);
@@ -3662,6 +4009,197 @@ button:focus-visible {
       }, 900);
     });
   });
+
+  /* ---------- 购买记录（存在本机浏览器） ---------- */
+  (function initRecords() {
+    const KEY = 'nexa-orders';
+    const dlg = document.getElementById('rec');
+    const btn = document.getElementById('recBtn');
+    const list = dlg && dlg.querySelector('[data-r="list"]');
+    const badge = btn && btn.querySelector('.rec-n');
+    const STEPS = ['已下单', '已付款', '专人采购配置', '已开通'];
+    const STATUS = ['待付款', '待联系客服', '采购配置中', '已开通'];
+    const yuan = (n) => '¥' + n.toLocaleString('en-US');
+    const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };
+    const save = (a) => { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {} };
+    let newest = null;
+    const LOCK = '<svg class="dl-lock" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.4" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
+    const CHAT = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 18.5V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H8.5L5 18.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+    // 页面不放安装包地址：付款成功后由客服发送安装包，并 1 对 1 指导安装
+    function dlRow(st) {
+      return st >= 1
+        ? '<p class="ord-dl is-ready">' + CHAT + '安装包由客服发送：点下方按钮联系客服，macOS / Windows 都有，并 1 对 1 指导安装</p>'
+        : '<p class="ord-dl">' + LOCK + '付款成功后，客服会发送 macOS / Windows 安装包并指导安装</p>';
+    }
+    const pad = (n) => String(n).padStart(2, '0');
+    const when = (t) => { const d = new Date(t); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+
+    function count(pop) {
+      const n = load().length;
+      badge.hidden = n === 0; badge.textContent = n;
+      if (pop) { badge.classList.remove('pop'); void badge.offsetWidth; badge.classList.add('pop'); }
+    }
+    function copy(text, b) {
+      const done = () => { b.textContent = '已复制'; b.classList.add('ok'); setTimeout(() => { b.textContent = '复制'; b.classList.remove('ok'); }, 1400); };
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, done); else done();
+    }
+    function render() {
+      const a = load();
+      if (!a.length) {
+        list.innerHTML = '<div class="rec-empty"><span class="ico"><svg viewBox="0 0 24 24" fill="none"><path d="M6 3.5h12v17l-2.4-1.6-2.4 1.6-1.2-.8-1.2.8-2.4-1.6L6 20.5v-17Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8.5h6M9 12h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>'
+          + '<b>还没有购买记录</b><p>选好版本下单后，订单会出现在这里。</p><a class="btn btn-accent" href="#/shop" data-go>去选版本</a></div>';
+        list.querySelector('[data-go]').addEventListener('click', () => dlg.close());
+        return;
+      }
+      list.innerHTML = a.map((o) => {
+        const st = o.status || 0;
+        const steps = STEPS.map((t, i) => '<li class="' + (i < st ? 'done' : i === st ? 'done cur' : '') + '"><i></i>' + t + '</li>').join('');
+        const period = o.months === 1 ? '按月' : o.months + ' 个月';
+        return '<article class="ord' + (o.id === newest ? ' is-new' : '') + '" data-id="' + o.id + '">'
+          + '<div class="ord-top"><div class="ord-name">' + o.name + '<em>' + o.chip + '</em><small>' + period + '</small></div><span class="ord-st s' + st + '">' + STATUS[st] + '</span></div>'
+          + '<div class="ord-amt"><b>' + yuan(o.total) + '</b><span>' + o.way + (o.months === 1 ? ' · 之后每月 ' + yuan(o.renew) : '') + '</span></div>'
+          + '<ol class="ord-steps">' + steps + '</ol>'
+          + '<div class="ord-no"><span>订单号</span><code>' + o.id + '</code><button class="copy-no" type="button">复制</button></div>'
+          + '<div class="ord-meta"><span>下单时间</span><span>' + when(o.time) + '</span></div>'
+          + dlRow(st)
+          + '<div class="ord-act"><button class="btn btn-quiet" type="button" data-chat>' + (st >= 1 ? '联系客服获取安装包' : '联系客服开通') + '</button><button class="ord-del" type="button" data-del>删除</button></div>'
+          + '</article>';
+      }).join('');
+      list.querySelectorAll('.ord').forEach((el) => {
+        const id = el.dataset.id;
+        el.querySelector('.copy-no').addEventListener('click', (e) => copy(id, e.currentTarget));
+        el.querySelector('[data-chat]').addEventListener('click', () => { dlg.close(); const c = document.getElementById('chatFab'); if (c) c.click(); });
+        el.querySelector('[data-del]').addEventListener('click', () => { save(load().filter((o) => o.id !== id)); count(); render(); });
+      });
+    }
+    window.NexaOrders = {
+      add(o) {
+        const d = new Date();
+        o.id = 'NX' + String(d.getFullYear()).slice(2) + pad(d.getMonth() + 1) + pad(d.getDate()) + pad(d.getHours()) + pad(d.getMinutes()) + String(Math.floor(Math.random() * 900) + 100);
+        o.time = d.getTime(); o.status = 0;
+        const a = load(); a.unshift(o); save(a.slice(0, 50));
+        newest = o.id; count(true);
+        return o;
+      },
+      open() { render(); dlg.showModal(); },
+      list: load,
+    };
+    if (!dlg || !btn) return;
+    btn.addEventListener('click', () => window.NexaOrders.open());
+    dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', () => { newest = null; });
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest('#buy .bd-no .copy-no');
+      if (b) copy(b.previousElementSibling.textContent, b);
+    });
+    count();
+  })();
+
+  /* ---------- 下载需先下单 ---------- */
+  (function initGate() {
+    const g = document.getElementById('gate');
+    if (!g) return;
+    const os = g.querySelector('[data-g="os"]');
+    const recBtn = g.querySelector('[data-g="rec"]');
+    document.querySelectorAll('[data-dl]').forEach((b) => b.addEventListener('click', (e) => {
+      e.preventDefault();
+      const orders = window.NexaOrders ? window.NexaOrders.list() : [];
+      if (orders.some((o) => (o.status || 0) >= 1)) { window.NexaOrders.open(); return; }   // 已付款：直接去记录里下载
+      os.textContent = b.dataset.dl === 'win' ? ' Windows 版' : ' macOS 版';
+      recBtn.hidden = orders.length === 0;
+      g.showModal();
+    }));
+    g.querySelector('[data-close]').addEventListener('click', () => g.close());
+    g.querySelector('[data-g="shop"]').addEventListener('click', () => g.close());
+    recBtn.addEventListener('click', () => { g.close(); window.NexaOrders.open(); });
+    g.addEventListener('click', (e) => { if (e.target === g) g.close(); });
+  })();
+
+  /* ---------- 购买弹窗 ---------- */
+  (function initBuy() {
+    const dlg = document.getElementById('buy');
+    if (!dlg || typeof dlg.showModal !== 'function') return;
+    const PLANS = [
+      { name: '个人版', chip: 'Solo', first: 499, renew: 150, incl: ['专属服务器 1 台', '海外住宅 IP 1 个', '永久防封工具'], gift: '' },
+      { name: '专业版', chip: 'PRO', first: 699, renew: 250, incl: ['高配专属服务器', '海外住宅 IP · 更高带宽', '专人维护', '永久防封工具'], gift: '赠 独立干净新邮箱' },
+      { name: '顶级版', chip: 'Max', first: 999, renew: 550, incl: ['8 核 8G · 64G 服务器起', '海外住宅 IP · 更高带宽', '专人维护', '永久防封工具'], gift: '赠 独立干净新邮箱' },
+    ];
+    const MONTHS = [1, 3, 12];
+    const $ = (k) => dlg.querySelector('[data-b="' + k + '"]');
+    const segBtns = [...dlg.querySelectorAll('.buy-seg button')];
+    const thumb = dlg.querySelector('.buy-seg-thumb');
+    const done = dlg.querySelector('.buy-done');
+    const go = $('go');
+    const yuan = (n) => '¥' + n.toLocaleString('en-US');
+    let plan = 1, period = 0;
+
+    function placeThumb() {
+      const b = segBtns[period];
+      thumb.style.width = b.offsetWidth + 'px';
+      thumb.style.transform = 'translateX(' + (b.offsetLeft - 4) + 'px)';
+    }
+    function render() {
+      const p = PLANS[plan], m = MONTHS[period];
+      $('name').textContent = p.name; $('chip').textContent = p.chip;
+      segBtns.forEach((b, i) => b.setAttribute('aria-checked', String(i === period)));
+      placeThumb();
+      let lines, total, was = '', save = '';
+      if (m === 1) {
+        total = p.first;
+        lines = '<div><dt>首月（含服务器和住宅 IP 采购开通）</dt><dd>' + yuan(p.first) + '</dd></div>'
+              + '<div class="sub"><dt>之后每月续费，到期前提醒，不自动扣款</dt><dd>' + yuan(p.renew) + ' / 月</dd></div>';
+      } else {
+        const full = p.first + p.renew * (m - 1);
+        total = Math.round(full * 0.95);
+        was = yuan(full); save = '一次买 ' + m + ' 个月，省 ' + yuan(full - total);
+        lines = '<div><dt>首月（含采购开通）</dt><dd>' + yuan(p.first) + '</dd></div>'
+              + '<div><dt>续费 ' + (m - 1) + ' 个月 × ' + yuan(p.renew) + '</dt><dd>' + yuan(p.renew * (m - 1)) + '</dd></div>'
+              + '<div class="off"><dt>' + m + ' 个月 95 折</dt><dd>−' + yuan(full - total) + '</dd></div>'
+              + '<div class="sub"><dt>折合每月约</dt><dd>' + yuan(Math.round(total / m)) + '</dd></div>';
+      }
+      $('lines').innerHTML = lines;
+      $('incl').innerHTML = p.incl.map((t) => '<li>' + t + '</li>').join('') + (p.gift ? '<li class="gift">' + p.gift + '</li>' : '');
+      $('total').textContent = yuan(total); $('was').textContent = was; $('save').textContent = save;
+      const way = dlg.querySelector('input[name="pay"]:checked').value;
+      go.textContent = (way === '支付宝' ? '用支付宝付款 ' : '用微信支付 ') + yuan(total);
+      done.hidden = true; go.hidden = false; go.classList.remove('is-busy'); dlg.querySelector('.buy-card').classList.remove('is-done');
+    }
+    function open(pi, per) {
+      plan = pi; period = per;
+      dlg.showModal(); render();
+      requestAnimationFrame(placeThumb);
+    }
+    // 价格卡上的购买按钮：带上这张卡当前的版本和时长
+    document.querySelectorAll('.pstack').forEach((st, pi) => {
+      st.querySelectorAll('.face .btn').forEach((b) => b.addEventListener('click', (e) => {
+        e.preventDefault();
+        const face = b.closest('.face');
+        open(pi, Number(face.dataset.p) || 0);
+      }));
+    });
+    segBtns.forEach((b, i) => b.addEventListener('click', () => { period = i; render(); }));
+    dlg.querySelectorAll('input[name="pay"]').forEach((r) => r.addEventListener('change', render));
+    dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });   // 点遮罩关闭
+    dlg.querySelector('form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!done.hidden) return;
+      go.classList.add('is-busy');
+      const p = PLANS[plan], m = MONTHS[period];
+      const total = m === 1 ? p.first : Math.round((p.first + p.renew * (m - 1)) * 0.95);
+      const order = window.NexaOrders.add({ name: p.name, chip: p.chip, months: m, total, renew: p.renew,
+        way: dlg.querySelector('input[name="pay"]:checked').value });
+      setTimeout(() => {
+        go.classList.remove('is-busy'); go.hidden = true;
+        $('no').textContent = order.id; done.hidden = false;
+        const card = dlg.querySelector('.buy-card'); card.classList.add('is-done');
+        requestAnimationFrame(() => card.scrollTo({ top: card.scrollHeight, behavior: 'smooth' }));
+      }, 600);
+    });
+    dlg.querySelector('.bd-rec').addEventListener('click', () => { dlg.close(); window.NexaOrders.open(); });
+    window.addEventListener('resize', () => { if (dlg.open) placeThumb(); });
+  })();
 
   /* ---------- 10. 鼠标跟随暖光（轻量） ---------- */
   const glow = document.querySelector('.bg-glow');
