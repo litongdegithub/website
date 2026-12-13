@@ -6,6 +6,27 @@
 <title>Nexa · 个人专属服务器与住宅 IP</title>
 <meta name="description" content="Nexa 为你打造个人专属服务器，配一个只给你用的住宅 IP。客户端和服务器之间是加密通道，断线立即切断网络，服务器不记访问日志。">
 <meta name="theme-color" content="#0E0E10">
+<script>
+/* 百度统计：填上 hm.js? 后面那串 ID 即生效；留空则什么都不加载 */
+window.NEXA_TONGJI = '';
+(function () {
+  var id = window.NEXA_TONGJI;
+  if (!id) return;
+  window._hmt = window._hmt || [];
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://hm.baidu.com/hm.js?' + id;
+  document.head.appendChild(s);
+  window.addEventListener('DOMContentLoaded', function () {
+    var f = document.querySelector('.footer-bottom');
+    if (!f || document.querySelector('.cookie-note')) return;
+    var note = document.createElement('p');
+    note.className = 'cookie-note';
+    note.innerHTML = '本站使用 Cookie 统计访问来源与页面表现，不收集订单信息。详见 <a href="/privacy.html">隐私政策</a>。';
+    f.parentNode.insertBefore(note, f.nextSibling);
+  });
+})();
+</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMzU2M0VCIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzE3M0ZCMCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOSIgZmlsbD0idXJsKCNnKSIvPgogIDxwYXRoIGQ9Ik0xNiA2LjUgOS42IDkuMXY1LjNjMCA0IDIuNyA3LjMgNi40IDguMyAzLjctMSA2LjQtNC4zIDYuNC04LjNWOS4xTDE2IDYuNVoiIGZpbGw9IiNGRkZGRkYiIGZpbGwtb3BhY2l0eT0iLjkiLz4KICA8cGF0aCBkPSJNMTMuMSAxNS42bDIgMi4xIDMuOS00LjQiIHN0cm9rZT0iIzFGNEZEOCIgc3Ryb2tlLXdpZHRoPSIxLjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZmlsbD0ibm9uZSIvPgo8L3N2Zz4K">
 <style>
 /* ============================================================
@@ -1857,6 +1878,19 @@ img, svg {
   flex-wrap: wrap;
   font-size: 13px;
   color: var(--faint);
+}
+
+.cookie-note {
+  margin: 14px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--faint);
+}
+
+.cookie-note a {
+  color: var(--dim);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .footer-bottom .mono {
@@ -3896,6 +3930,13 @@ button:focus-visible {
 (function () {
   'use strict';
 
+  /* ---------- 0. 埋点 ---------- */
+  function track(cat, action, label, value) {
+    try {
+      if (window._hmt) window._hmt.push(['_trackEvent', cat, action, String(label || ''), Number(value) || 0]);
+    } catch (e) {}
+  }
+
   /* ---------- 1. **强调** 语法解析 ---------- */
   const richTargets = document.querySelectorAll(
     '.hero-lead, .sec-lead, .pcard-desc, .cta p, .notice p, .faq-a p'
@@ -4316,6 +4357,7 @@ button:focus-visible {
     const recBtn = g.querySelector('[data-g="rec"]');
     document.querySelectorAll('[data-dl]').forEach((b) => b.addEventListener('click', (e) => {
       e.preventDefault();
+      track('dl', 'gate', b.dataset.dl || '');
       const orders = window.NexaOrders ? window.NexaOrders.list() : [];
       if (orders.some((o) => (o.status || 0) >= 1)) { window.NexaOrders.open(); return; }   // 已付款：直接去记录里下载
       os.textContent = b.dataset.dl === 'win' ? ' Windows 版' : ' macOS 版';
@@ -4339,6 +4381,7 @@ button:focus-visible {
     q('qun').textContent = S.qun;
     q('mail').textContent = S.mail;
     q('qqlink').href = 'https://wpa.qq.com/msgrd?v=3&uin=' + S.qq + '&site=qq&menu=yes';
+    q('qqlink').addEventListener('click', () => track('support', 'qq-add'));
 
     const latest = () => {
       try { return (window.NexaOrders ? window.NexaOrders.list() : [])[0] || null; } catch (e) { return null; }
@@ -4363,13 +4406,14 @@ button:focus-visible {
       q('maillink').href = 'mailto:' + S.mail + '?subject=' + encodeURIComponent('Nexa 订单咨询' + (o ? ' ' + o.id : '')) +
         '&body=' + encodeURIComponent(message(o));
       dlg.showModal();
+      track('support', 'open', o ? 'has-order' : 'no-order');
     }
     fab.addEventListener('click', open);
     dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
     dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
-    q('copyord').addEventListener('click', (e) => copyText(curOrder ? curOrder.id : '', e.currentTarget));
-    q('copyqun').addEventListener('click', (e) => copyText(S.qun, e.currentTarget));
-    q('copymsg').addEventListener('click', (e) => copyText(message(curOrder), e.currentTarget));
+    q('copyord').addEventListener('click', (e) => { copyText(curOrder ? curOrder.id : '', e.currentTarget); track('support', 'copy', 'order-no'); });
+    q('copyqun').addEventListener('click', (e) => { copyText(S.qun, e.currentTarget); track('support', 'copy', 'qq-group'); });
+    q('copymsg').addEventListener('click', (e) => { copyText(message(curOrder), e.currentTarget); track('support', 'copy', 'order-msg'); });
   })();
 
   /* ---------- 购买弹窗 ---------- */
@@ -4432,6 +4476,7 @@ button:focus-visible {
     function open(pi, per) {
       plan = pi; period = per; curOrder = null;
       dlg.showModal(); render();
+      track('buy', 'open', PLANS[pi].name + ' ' + PLANS[pi].chip);
       requestAnimationFrame(placeThumb);
     }
     // 价格卡上的购买按钮：带上这张卡当前的版本和时长
@@ -4442,8 +4487,8 @@ button:focus-visible {
         open(pi, Number(face.dataset.p) || 0);
       }));
     });
-    segBtns.forEach((b, i) => b.addEventListener('click', () => { period = i; render(); }));
-    dlg.querySelectorAll('input[name="pay"]').forEach((r) => r.addEventListener('change', render));
+    segBtns.forEach((b, i) => b.addEventListener('click', () => { period = i; render(); track('buy', 'period', MONTHS[i] + '个月'); }));
+    dlg.querySelectorAll('input[name="pay"]').forEach((r) => r.addEventListener('change', () => { render(); track('buy', 'payway', r.value); }));
     dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
     dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });   // 点遮罩关闭
     function totalPrice() {
@@ -4477,6 +4522,7 @@ button:focus-visible {
       $('qrTitle').textContent = q.title || (way + '扫码支付');
       $('qrAmount').textContent = amt;
       $('qrNo').textContent = order.id;
+      track('pay', 'qr', way + ' ' + amt, totalPrice());
       if (q.src) {
         $('qrImg').src = q.src; $('qrImg').hidden = false; $('qrMiss').hidden = true;
         $('qrHint').innerHTML = '打开 <b>' + q.app + '</b>「扫一扫」支付 <b>' + amt + '</b>，转账<b>备注</b>填上面的单号，付完点下面的按钮。';
@@ -4496,6 +4542,7 @@ button:focus-visible {
     $('qrDone').addEventListener('click', () => {
       const id = curOrder ? curOrder.id : '';
       if (curOrder) { try { window.NexaOrders.mark(curOrder.id, 1); } catch (e) {} }
+      track('pay', 'confirm', qrw.dataset.way || '', totalPrice());
       qrw.hidden = true;
       $('no').textContent = id; done.hidden = false;
       const card = dlg.querySelector('.buy-card');
