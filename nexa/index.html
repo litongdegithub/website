@@ -2076,6 +2076,56 @@ img, svg {
   color: var(--accent);
 }
 
+/* 客服按钮：品牌金 + 呼吸光圈，比回到顶部更抢眼 */
+.fab.chat {
+  position: relative;
+  background: linear-gradient(160deg, #F0D4A2, #BE8C4A);
+  color: #1A1206;
+  border-color: rgba(255, 255, 255, 0.32);
+  font-weight: 650;
+  box-shadow: 0 16px 40px -14px rgba(194, 155, 94, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.fab.chat:hover {
+  background: linear-gradient(160deg, #F8E2B8, #C99B58);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-2px);
+}
+
+.fab.chat svg {
+  color: #1A1206;
+}
+
+.fab.chat .fab-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+  background: #1FA463;
+  box-shadow: 0 0 0 3px rgba(31, 164, 99, 0.18);
+}
+
+.fab.chat::before {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: inherit;
+  border: 1px solid rgba(221, 190, 133, 0.55);
+  animation: chatPulse 2.8s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes chatPulse {
+  0% { opacity: 0.7; transform: scale(0.94); }
+  70% { opacity: 0; transform: scale(1.1); }
+  100% { opacity: 0; transform: scale(1.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fab.chat::before { animation: none; opacity: 0; }
+}
+
 .fab.top {
   width: 44px;
   padding: 0;
@@ -2341,6 +2391,9 @@ button:focus-visible {
     pointer-events: auto;
   }
   .fab.chat .fab-label {
+    display: none;
+  }
+  .fab.chat .fab-dot {
     display: none;
   }
   .fab svg {
@@ -3869,7 +3922,7 @@ button:focus-visible {
       <header class="sup-head">
         <p class="buy-eyebrow">在线客服</p>
         <h3 id="supTitle">联系客服开通</h3>
-        <p class="sup-sub">加 QQ 最快，一般 10 分钟内回复。付款后把订单号发过来，核对到账就为你开通。</p>
+        <p class="sup-sub">加 QQ 最快，3 分钟秒回。付款后把订单号发过来，核对到账就为你开通。</p>
       </header>
 
       <div class="sup-order" data-s="ordwrap" hidden>
@@ -3971,6 +4024,7 @@ button:focus-visible {
   <button class="fab chat" id="chatFab" type="button" aria-label="在线客服">
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12.2c0 3.7-3.6 6.8-8 6.8-.9 0-1.8-.1-2.6-.4L5 20l1.1-3.2C4.8 15.6 4 14 4 12.2c0-3.7 3.6-6.8 8-6.8s8 3.1 8 6.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
     <span class="fab-label">在线客服</span>
+    <i class="fab-dot" aria-hidden="true"></i>
   </button>
   <button class="fab top" id="toTop" type="button" aria-label="回到顶部">
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m0 0-5.5 5.5M12 5l5.5 5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -4204,8 +4258,8 @@ button:focus-visible {
     const y = window.scrollY;
     if (topbar) topbar.classList.toggle('is-stuck', y > 12);
     if (toTop) toTop.classList.toggle('show', y > 700);
-    // 手机上客服按钮滚过首屏再出现，避免挡住首屏内容（桌面一直显示）
-    if (chatFab) chatFab.classList.toggle('show', y > 640);
+    // 手机上客服按钮早点出现（滚过首屏主按钮即可），桌面一直显示
+    if (chatFab) chatFab.classList.toggle('show', y > 220);
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
