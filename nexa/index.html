@@ -2883,6 +2883,43 @@ button:focus-visible {
 .gate-act .btn { height: 48px; font-size: 15px; }
 .gate-act .gate-rec { background: rgba(236, 232, 222, .06); border: 1px solid rgba(236, 232, 222, .12); }
 .gate-act .gate-rec[hidden] { display: none; }
+
+/* ---------- 联系客服 ---------- */
+.sup { padding: 0; border: 0; background: transparent; color: var(--text); max-width: none; max-height: none; overflow: visible; }
+.sup::backdrop { background: rgba(6, 6, 7, .64); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.sup[open] { animation: buy-in .3s cubic-bezier(.2, .8, .2, 1); }
+.sup[open]::backdrop { animation: buy-fade .28s ease; }
+.sup-card {
+  position: relative; width: min(460px, calc(100vw - 26px)); max-height: min(88vh, 720px); overflow: auto;
+  border-radius: 22px; padding: 24px 22px 20px;
+  background: radial-gradient(120% 60% at 0% 0%, rgba(194, 155, 94, .12), transparent 55%), linear-gradient(180deg, #1F1F23, #17171A);
+  border: 1px solid rgba(236, 232, 222, .1);
+  box-shadow: 0 40px 100px -30px rgba(0, 0, 0, .8), inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+.sup-x { position: absolute; top: 14px; right: 14px; }
+.sup-head h3 { margin-top: 6px; font-size: 22px; font-weight: 700; letter-spacing: -.01em; }
+.sup-sub { margin-top: 8px; font-size: 13px; line-height: 1.65; color: var(--mute); }
+.sup-order { margin-top: 16px; display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 6px 0 14px; border-radius: 12px; background: rgba(0, 0, 0, .3); border: 1px solid rgba(236, 232, 222, .1); }
+.sup-order[hidden] { display: none; }
+.sup-order > span { font-size: 12px; color: var(--mute); white-space: nowrap; }
+.sup-order code { font-family: var(--f-mono); font-size: 13.5px; letter-spacing: .04em; color: #F0DDB4; }
+.sup-rows { margin-top: 14px; display: grid; gap: 10px; }
+.sup-row { display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 14px; border-radius: 14px; background: rgba(236, 232, 222, .045); border: 1px solid rgba(236, 232, 222, .08); }
+.sup-ico { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-size: 13px; font-weight: 700; }
+.sup-ico.qq { color: #9AD6FF; background: rgba(56, 160, 230, .16); border: 1px solid rgba(56, 160, 230, .32); }
+.sup-ico.mail { color: #E9CD98; background: rgba(194, 155, 94, .14); border: 1px solid rgba(194, 155, 94, .32); }
+.sup-meta { min-width: 0; display: grid; gap: 2px; }
+.sup-meta b { font-size: 13.5px; font-weight: 650; }
+.sup-meta span { font-size: 13px; color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sup-btn { flex: none; height: 36px; padding: 0 14px; font-size: 13px; border-radius: 10px; }
+.sup .btn-quiet.sup-btn { color: var(--text); background: rgba(236, 232, 222, .07); border: 1px solid rgba(236, 232, 222, .14); }
+.sup .btn-quiet.sup-btn:hover { background: rgba(236, 232, 222, .13); border-color: rgba(236, 232, 222, .22); }
+.sup-copy { margin-top: 14px; height: 46px; font-size: 14.5px; }
+.sup-tip { margin-top: 10px; font-size: 12px; line-height: 1.6; color: var(--mute); text-align: center; }
+@media (max-width: 420px) {
+  .sup-row { flex-wrap: wrap; }
+  .sup-btn { width: 100%; }
+}
 @media (max-width: 420px) { .gate-card { padding: 30px 18px 20px; } .gate-steps { gap: 6px; } .gate-steps span { display: none; } }
 
 /* 购买记录里的下载区 */
@@ -3649,6 +3686,47 @@ button:focus-visible {
     </div>
   </dialog>
 
+  <!-- ============ 联系客服 ============ -->
+  <dialog class="sup" id="sup" aria-labelledby="supTitle">
+    <div class="sup-card">
+      <button class="buy-x sup-x" type="button" data-close aria-label="关闭">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <header class="sup-head">
+        <p class="buy-eyebrow">在线客服</p>
+        <h3 id="supTitle">联系客服开通</h3>
+        <p class="sup-sub">加 QQ 最快，一般 10 分钟内回复。付款后把订单号发过来，核对到账就为你开通。</p>
+      </header>
+
+      <div class="sup-order" data-s="ordwrap" hidden>
+        <span>你的订单号</span>
+        <code data-s="ordno"></code>
+        <button class="copy-no" type="button" data-s="copyord">复制</button>
+      </div>
+
+      <div class="sup-rows">
+        <div class="sup-row">
+          <span class="sup-ico qq" aria-hidden="true">QQ</span>
+          <div class="sup-meta"><b>QQ 好友</b><span data-s="qq">574175747</span></div>
+          <a class="btn btn-accent sup-btn" data-s="qqlink" href="https://wpa.qq.com/msgrd?v=3&uin=574175747&site=qq&menu=yes" target="_blank" rel="noopener">加好友</a>
+        </div>
+        <div class="sup-row">
+          <span class="sup-ico qq" aria-hidden="true">群</span>
+          <div class="sup-meta"><b>QQ 群</b><span data-s="qun">815596889</span></div>
+          <button class="btn btn-quiet sup-btn" type="button" data-s="copyqun">复制群号</button>
+        </div>
+        <div class="sup-row">
+          <span class="sup-ico mail" aria-hidden="true">@</span>
+          <div class="sup-meta"><b>邮箱</b><span data-s="mail">contact@litongintl.com</span></div>
+          <a class="btn btn-quiet sup-btn" data-s="maillink" href="mailto:contact@litongintl.com">发邮件</a>
+        </div>
+      </div>
+
+      <button class="btn btn-accent btn-block sup-copy" type="button" data-s="copymsg">复制订单信息，直接粘贴给客服</button>
+      <p class="sup-tip">QQ 搜号码加好友也可以；群号可在 QQ「加群/找群」里直接搜索。</p>
+    </div>
+  </dialog>
+
   <!-- ============ 页脚 ============ -->
   <footer class="footer">
     <div class="shell">
@@ -4152,6 +4230,50 @@ button:focus-visible {
     g.querySelector('[data-g="shop"]').addEventListener('click', () => g.close());
     recBtn.addEventListener('click', () => { g.close(); window.NexaOrders.open(); });
     g.addEventListener('click', (e) => { if (e.target === g) g.close(); });
+  })();
+
+  /* ---------- 联系客服 ---------- */
+  (function initSupport() {
+    const dlg = document.getElementById('sup');
+    const fab = document.getElementById('chatFab');
+    if (!dlg || !fab) return;
+    const S = { qq: '574175747', qun: '815596889', mail: 'contact@litongintl.com' };
+    const q = (k) => dlg.querySelector('[data-s="' + k + '"]');
+    q('qq').textContent = S.qq;
+    q('qun').textContent = S.qun;
+    q('mail').textContent = S.mail;
+    q('qqlink').href = 'https://wpa.qq.com/msgrd?v=3&uin=' + S.qq + '&site=qq&menu=yes';
+
+    const latest = () => {
+      try { return (window.NexaOrders ? window.NexaOrders.list() : [])[0] || null; } catch (e) { return null; }
+    };
+    function message(o) {
+      if (!o) return '你好，我想了解 Nexa，麻烦联系我。';
+      const period = o.months === 1 ? '按月' : o.months + ' 个月';
+      return 'Nexa 订单 ' + o.id + '\n版本：' + o.name + ' ' + o.chip + '\n时长：' + period +
+        '\n金额：¥' + Number(o.total).toLocaleString('en-US') + '\n付款方式：' + o.way +
+        '\n我已经付款，麻烦帮我开通，谢谢。';
+    }
+    function copyText(text, btn) {
+      const done = () => { const t = btn.textContent; btn.textContent = '已复制'; btn.classList.add('ok'); setTimeout(() => { btn.textContent = t; btn.classList.remove('ok'); }, 1400); };
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, done); else done();
+    }
+    let curOrder = null;
+    function open() {
+      const o = latest();
+      curOrder = o;
+      if (o) { q('ordwrap').hidden = false; q('ordno').textContent = o.id; } else { q('ordwrap').hidden = true; q('ordno').textContent = ''; }
+      q('copymsg').textContent = o ? '复制订单信息，直接粘贴给客服' : '复制咨询信息';
+      q('maillink').href = 'mailto:' + S.mail + '?subject=' + encodeURIComponent('Nexa 订单咨询' + (o ? ' ' + o.id : '')) +
+        '&body=' + encodeURIComponent(message(o));
+      dlg.showModal();
+    }
+    fab.addEventListener('click', open);
+    dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    q('copyord').addEventListener('click', (e) => copyText(curOrder ? curOrder.id : '', e.currentTarget));
+    q('copyqun').addEventListener('click', (e) => copyText(S.qun, e.currentTarget));
+    q('copymsg').addEventListener('click', (e) => copyText(message(curOrder), e.currentTarget));
   })();
 
   /* ---------- 购买弹窗 ---------- */
