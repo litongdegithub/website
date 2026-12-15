@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nexa · 给 Claude 用的专属服务器与海外住宅 IP</title>
-<meta name="description" content="Claude 频繁让你验证？因为出口 IP 一直在跳。Nexa 给你一台只属于你的服务器和一个只属于你的海外住宅 IP：出口固定、不与他人共用，断线 0.3 秒切断网络，服务器不记访问日志。">
+<title>Nexa · 给 Claude、ChatGPT、Gemini 用的专属服务器与海外住宅 IP</title>
+<meta name="description" content="Claude、ChatGPT、Gemini 频繁让你验证？因为出口 IP 一直在跳。Nexa 给你一台只属于你的服务器和一个只属于你的海外住宅 IP：出口固定、不与他人共用，AI 工具整个程序（含内置浏览器）都走专属线路，手机也能用同一条线路，断线 0.3 秒切断网络，服务器不记访问日志。">
 <meta name="theme-color" content="#0E0E10">
 <script>
 /* 百度统计：填上 hm.js? 后面那串 ID 即生效；留空则什么都不加载 */
@@ -3267,18 +3267,26 @@ button:focus-visible {
       <div class="hero-main">
 
         <h1 class="hero-title" data-reveal style="--d:60ms">
-          <span class="l1"><span class="ph">给 Claude 一台</span><span class="ph">只属于你的服务器，</span></span>
+          <span class="l1"><span class="ph">给 AI 工具一台</span><span class="ph">只属于你的服务器，</span></span>
           <span class="l2"><span class="ph">和一个只属于你的</span><span class="ph">海外住宅 IP</span></span>
         </h1>
 
         <p class="hero-lead" data-reveal style="--d:120ms">
-          Claude 看到的是你从哪个地址进来。共享节点今天德国、明天新加坡，还跟几百人挤一个出口——验证弹窗就是这么来的。Nexa 给你**单独一台服务器 + 一个只给你用的海外住宅 IP**：出口固定不跳国家，断线 0.3 秒切断网络，服务器不记访问日志。
+          Claude、ChatGPT、Gemini 看到的都是你从哪个地址进来。共享节点今天德国、明天新加坡，还跟几百人挤一个出口——验证弹窗就是这么来的。Nexa 给你**单独一台服务器 + 一个只给你用的海外住宅 IP**：出口固定不跳国家，AI 工具整个程序（包括内置浏览器）都走这条线路，断线 0.3 秒切断网络，服务器不记访问日志。
         </p>
 
         <ul class="hero-points" data-reveal style="--d:180ms">
           <li>
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M8.4 12.3l2.3 2.3 4.6-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
             装好自动连上，不用自己找节点、配参数
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M8.4 12.3l2.3 2.3 4.6-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            AI 工具整个程序（含内置浏览器）走专属线路
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M8.4 12.3l2.3 2.3 4.6-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            手机扫码接入，和电脑同一台服务器、同一个海外 IP
           </li>
           <li>
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M8.4 12.3l2.3 2.3 4.6-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -3409,7 +3417,7 @@ button:focus-visible {
           <h2 class="sec-title" data-reveal style="--d:60ms">线路只属于你，<br><em>日志里没有你</em></h2>
         </div>
         <p class="sec-lead" data-reveal style="--d:120ms">
-          服务器和住宅 IP 只分配给你一个人。流量从你的电脑加密出去，到你的服务器才解开；服务器不写访问日志——**每一层都默认不留痕**。
+          服务器和住宅 IP 只分配给你一个人，手机和 AI 工具内置浏览器也走同一条线路。流量从你的电脑加密出去，到你的服务器才解开；服务器不写访问日志——**每一层都默认不留痕**。
         </p>
       </div>
 
@@ -3481,6 +3489,36 @@ button:focus-visible {
             </figure>
           </div>
           <p class="shots-note">截图为第三方检测工具的实时结果，会随线路与检测时间变化。</p>
+        </article>
+
+        <article class="feat is-wide" data-reveal style="--d:240ms">
+          <h3>AI 工具整个程序走线路，内置浏览器也一样</h3>
+          <p>Claude、Claude Code、ChatGPT（Codex）、Gemini 桌面程序访问的所有网站都走你的服务器。程序自带的内置浏览器和 WebRTC 也走同一条线路，不会出现「主程序走了线路、打开的网页却露出本地网络」。还会按出口 IP 所在国家自动创建「出口语言」快捷方式，工具报给服务商的语言和地址一致。</p>
+          <dl class="mini-dl">
+            <div><dt>覆盖工具</dt><dd>Claude / ChatGPT（Codex）/ Gemini</dd></div>
+            <div><dt>内置浏览器</dt><dd>页面与 WebRTC 都走线路</dd></div>
+            <div><dt>语言一致</dt><dd>按出口国家自动打开</dd></div>
+          </dl>
+        </article>
+
+        <article class="feat" data-reveal style="--d:300ms">
+          <h3>手机也用同一条专属线路</h3>
+          <p>在 Windows 电脑的 Nexa 里打开「手机版」，生成配置后手机扫码导入即可（安卓 FlClash、iPhone Clash Mi）。手机和电脑共用同一台服务器、同一个海外住宅 IP；国外网站走你的线路，服务器断开时不会回退到手机本地网络。</p>
+          <dl class="mini-dl">
+            <div><dt>支持手机</dt><dd>Android · iPhone</dd></div>
+            <div><dt>接入方式</dt><dd>电脑生成，手机扫码</dd></div>
+            <div><dt>出口 IP</dt><dd>与电脑同一个</dd></div>
+          </dl>
+        </article>
+
+        <article class="feat" data-reveal style="--d:360ms">
+          <h3>专人持续维护，客户端自动更新</h3>
+          <p>客户端由专人持续维护：有新版本时自动在托盘通知，点一下就能下载校验并一键升级；更新过程不中断保护，设置和密钥都会保留。服务器与住宅 IP 的专人维护包含在专业版 / 顶级版。</p>
+          <dl class="mini-dl">
+            <div><dt>新版本</dt><dd>托盘提示 · 一键升级</dd></div>
+            <div><dt>更新时</dt><dd>保护不中断</dd></div>
+            <div><dt>专属维护</dt><dd>专业版 / 顶级版</dd></div>
+          </dl>
         </article>
 
       </div>
@@ -3739,6 +3777,18 @@ button:focus-visible {
           <button class="faq-q" type="button">不续费会怎样？<span class="pm"></span></button>
           <div class="faq-a"><div><p>到期后服务停止，你的服务器和住宅 IP 会被回收并清空。到期前客户端会提前提醒你。</p></div></div>
         </div>
+        <div class="faq-item" data-reveal>
+          <button class="faq-q" type="button">手机上也能用吗？和电脑是同一个出口吗？<span class="pm"></span></button>
+          <div class="faq-a"><div><p>能。在 Windows 电脑的 Nexa 里打开「手机版」，生成配置，手机扫码导入（安卓用 FlClash，iPhone 用 Clash Mi）。手机和电脑共用同一台服务器、同一个海外住宅 IP；国外网站走你的线路，服务器断开时也不会改走手机本地网络。</p></div></div>
+        </div>
+        <div class="faq-item" data-reveal>
+          <button class="faq-q" type="button">AI 工具内置浏览器里打开的网页也受保护吗？<span class="pm"></span></button>
+          <div class="faq-a"><div><p>受保护。Claude、Claude Code、ChatGPT（Codex）、Gemini 桌面程序整个程序都走你的服务器，程序内的内置浏览器和 WebRTC 也一样；局域网地址照常直连，其他程序仍然按原有规则分流。</p></div></div>
+        </div>
+        <div class="faq-item" data-reveal>
+          <button class="faq-q" type="button">软件怎么更新？需要重新下载安装包吗？<span class="pm"></span></button>
+          <div class="faq-a"><div><p>Windows 版会自动检查新版本：发布后在托盘提示，点通知即可查看更新说明并一键升级；更新时保护不中断，设置和密钥保留。早期版本需要手动下载一次新包。</p></div></div>
+        </div>
       </div>
     </div>
   </section>
@@ -3770,9 +3820,24 @@ button:focus-visible {
       <div class="clog">
         <article class="clog-item is-latest" data-reveal>
           <div class="clog-meta">
+            <span class="clog-ver">新功能</span>
+            <span class="clog-date">2026.12.15</span>
+            <span class="clog-new">最新</span>
+          </div>
+          <div class="clog-body">
+            <h3>AI 工具内置浏览器保护、手机版、自动更新</h3>
+            <ul>
+              <li><span class="t add">新增</span>AI 工具整个程序走专属线路：Claude、Claude Code、ChatGPT（Codex）、Gemini 桌面程序，连内置浏览器和 WebRTC 也一起走线路；自动按出口国家创建「出口语言」快捷方式。</li>
+              <li><span class="t add">新增</span>手机版：在 Windows 客户端生成配置，手机扫码导入（Android / iPhone），和电脑共用同一台服务器、同一个海外住宅 IP。</li>
+              <li><span class="t add">新增</span>客户端自动更新：有新版本时托盘通知，一键升级，更新过程不中断保护（Windows 版）。</li>
+              <li><span class="t add">新增</span>保护浏览器可设为默认浏览器，点链接直接在保护浏览器里打开。</li>
+            </ul>
+          </div>
+        </article>
+        <article class="clog-item" data-reveal>
+          <div class="clog-meta">
             <span class="clog-ver">v1.0.22</span>
             <span class="clog-date">2026.12.02</span>
-            <span class="clog-new">最新</span>
           </div>
           <div class="clog-body">
             <h3>配置支持迁移</h3>
@@ -4002,7 +4067,7 @@ button:focus-visible {
       </div>
 
       <div class="footer-bottom">
-        <span>© 2026 Nexa · 本页为设计还原示例，内容与数据均为占位</span>
+        <span>© 2026 Nexa</span>
         <span class="mono" id="build">build 1.0.22 · sha 100d47c1</span>
       </div>
     </div>
