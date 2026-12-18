@@ -5056,6 +5056,7 @@ button:focus-visible {
     }
     let curOrder = null;
     function open() {
+      if (typeof window.NexaTawkOpen === 'function' && window.NexaTawkOpen()) return;
       const o = latest();
       curOrder = o;
       if (o) { q('ordwrap').hidden = false; q('ordno').textContent = o.id; } else { q('ordwrap').hidden = true; q('ordno').textContent = ''; }
@@ -5649,5 +5650,29 @@ button:focus-visible {
 })();
 
 </script>
+<!-- 在线客服：Tawk.to 实时聊天 -->
+<!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+Tawk_API.onBeforeLoad = function () { try { Tawk_API.hideWidget(); } catch (e) {} };
+Tawk_API.onLoad = function () {
+  window.__nexaTawkReady = true;
+  try { Tawk_API.hideWidget(); } catch (e) {}
+};
+Tawk_API.onChatMinimized = function () { try { Tawk_API.hideWidget(); } catch (e) {} };
+window.NexaTawkOpen = function () {
+  if (!window.__nexaTawkReady || !window.Tawk_API || typeof window.Tawk_API.maximize !== 'function') return false;
+  try { window.Tawk_API.showWidget(); window.Tawk_API.maximize(); return true; } catch (e) { return false; }
+};
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/6b25347b1d082943c05e5bc4/1ka4la143';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
 </body>
 </html>
