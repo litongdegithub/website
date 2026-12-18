@@ -2775,6 +2775,32 @@ button:focus-visible {
 
 .pstack { position: relative; display: grid; padding-right: 40px; }
 .pstack.pstack-service { padding-right: 0; }
+
+/* 定制服务：金箔双线相框 */
+.pstack.pstack-service .pcard {
+  border: 4px solid transparent;
+  border-radius: var(--r-card);
+  background:
+    radial-gradient(circle at 82% 0%, rgba(241, 202, 124, .22), transparent 36%) padding-box,
+    linear-gradient(165deg, #2E2619 0%, #1D1B18 46%, #231E16 100%) padding-box,
+    linear-gradient(135deg, #F8E7B4 0%, #D3A65B 20%, #926A30 43%, #D6AC63 66%, #F6E2A5 100%) border-box;
+  box-shadow: 0 0 0 1px rgba(248, 225, 165, .3), 0 0 36px -6px rgba(226, 180, 93, .48), 0 32px 70px -34px rgba(0, 0, 0, .95), inset 0 0 44px rgba(194, 155, 94, .08);
+}
+.pstack.pstack-service .pcard::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(250, 228, 168, .42);
+  border-radius: calc(var(--r-card) - 7px);
+  pointer-events: none;
+}
+.pstack.pstack-service .pcard-top b { color: #F3DDA3; }
+.pstack.pstack-service .pcard-price .num { color: #F5DEA2; }
+.pstack.pstack-service .pcard-tag {
+  background: linear-gradient(135deg, #F5E1AB, #D9B066);
+  color: #231A0C;
+  box-shadow: 0 4px 16px -6px rgba(245, 218, 152, .5);
+}
 .pstack > .face {
   grid-area: 1 / 1; height: auto; transform-origin: 100% 50%;
   transition: transform .55s cubic-bezier(.3, .7, .2, 1), opacity .45s ease, box-shadow .3s, border-color .3s;
@@ -3685,7 +3711,7 @@ button:focus-visible {
           <h2 class="sec-title" data-reveal style="--d:60ms">按月订阅，<br><em>线路只给你一个人</em></h2>
         </div>
         <p class="sec-lead" data-reveal style="--d:120ms">
-          个人版和专业版都是**独享服务器 + 独享海外住宅 IP**，都附带**永久防封工具**，区别在服务器配置、IP 带宽和专人维护。首月含采购开通，之后按月续费；一次买 3 个月或 12 个月**享 95 折**。另有一次性**「开通服务版」¥150**：手把手充值指导，以及美国手机号实体卡、海外银行卡开通服务。
+          个人版和专业版都是**独享服务器 + 独享海外住宅 IP**，都附带**永久防封工具**，区别在服务器配置、IP 带宽和专人维护。首月含采购开通，之后按月续费；一次买 3 个月或 12 个月**享 95 折**。另有一次性**「定制服务」¥150**：手把手充值指导，以及美国手机号实体卡、海外银行卡开通服务。
         </p>
       </div>
 
@@ -3774,17 +3800,17 @@ button:focus-visible {
           </article>
         </div>
 
-        <!-- 开通服务版 -->
+        <!-- 定制服务 -->
         <div class="pstack pstack-service" data-reveal style="--d:120ms">
           <article class="pcard face" data-p="0" data-pos="0">
-            <span class="pcard-tag">新服务</span>
-            <div class="pcard-top" style="padding-right:56px"><b>开通服务版</b><span class="chip">SETUP</span><span class="pcard-period">一次性</span></div>
+            <span class="pcard-tag">专属定制</span>
+            <div class="pcard-top" style="padding-right:56px"><b>定制服务</b><span class="chip">CUSTOM</span><span class="pcard-period">一次性</span></div>
             <div class="pcard-price"><span class="cur">¥</span><span class="num">150</span><span class="unit">/ 一次性</span></div>
             <p class="pcard-renew">含：手把手充值指导 <b>¥50</b> + 手机号 / 银行卡开通 <b>¥100</b></p>
             <p class="pcard-desc">**手把手教你充值 Claude / GPT**，并提供**美国手机号实体卡**与**海外银行卡开通服务**。两项一起办，总收费 **¥150**。</p>
             <dl class="rows"><div><dt>充值指导</dt><dd>Claude / GPT 手把手教学</dd></div><div><dt>美国手机号</dt><dd>实体卡开通服务</dd></div><div><dt>海外银行卡</dt><dd>开通服务</dd></div><div><dt>服务费</dt><dd class="yes">¥50 + ¥100 = ¥150</dd></div><div><dt>服务方式</dt><dd>付款后联系客服一对一</dd></div></dl>
             <div class="pcard-foot">
-              <button class="btn btn-ghost btn-block" type="button">购买开通服务版</button>
+              <button class="btn btn-ghost btn-block" type="button">购买定制服务</button>
               <p class="pcard-note">适合：需要开通 Claude / GPT 或海外手机号、银行卡的人</p>
             </div>
           </article>
@@ -4056,7 +4082,7 @@ button:focus-visible {
       <h3 id="gateTitle">下单后才能获取<span data-g="os"> macOS 版</span></h3>
       <p class="gate-sub">页面不提供直接下载。付款成功后，客服会把安装包发给你，并 1 对 1 指导安装。</p>
       <ol class="gate-steps">
-        <li><i>1</i><b>选版本下单</b><span>个人版 / 专业版 / 开通服务版</span></li>
+        <li><i>1</i><b>选版本下单</b><span>个人版 / 专业版 / 定制服务</span></li>
         <li><i>2</i><b>付款成功</b><span>支付宝或微信</span></li>
         <li><i>3</i><b>客服发安装包</b><span>macOS 和 Windows 都有</span></li>
       </ol>
@@ -4690,7 +4716,7 @@ button:focus-visible {
     const PLANS = [
       { name: '个人版', chip: 'Solo', first: 499, renew: 150, incl: ['专属服务器 1 台', '海外住宅 IP 1 个', '永久防封工具'], gift: '' },
       { name: '专业版', chip: 'PRO', first: 599, renew: 150, incl: ['高配专属服务器', '海外住宅 IP · 更高带宽', '专人维护', '永久防封工具'], gift: '' },
-      { name: '开通服务版', chip: 'SETUP', first: 150, renew: 0, incl: ['手把手指导充值 Claude / GPT（¥50）', '美国手机号实体卡开通 + 海外银行卡开通（¥100）'], gift: '', oneTime: true },
+      { name: '定制服务', chip: 'CUSTOM', first: 150, renew: 0, incl: ['手把手指导充值 Claude / GPT（¥50）', '美国手机号实体卡开通 + 海外银行卡开通（¥100）'], gift: '', oneTime: true },
     ];
     const MONTHS = [1, 3, 12];
     const buySeg = dlg.querySelector('.buy-seg');
