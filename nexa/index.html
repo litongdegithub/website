@@ -3431,6 +3431,23 @@ button:focus-visible {
 }
 
 </style>
+
+<style id="hero-title-color">
+/* 2026-12-18：首屏标题改成彩色渐变字 */
+.hero-title .l1,
+.hero-title .l2 {
+  background-image: linear-gradient(98deg, #FFF0B8 0%, #FFD081 16%, #FF9F8D 34%, #F3A8E3 53%, #ADB6FF 73%, #83E5DC 100%);
+  background-size: 130% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: fx-hero-title-flow 14s ease-in-out infinite alternate;
+}
+@keyframes fx-hero-title-flow { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+@media (prefers-reduced-motion: reduce) { .hero-title .l1, .hero-title .l2 { animation: none; } }
+
+</style>
 </head>
 <body>
 
@@ -3500,8 +3517,8 @@ button:focus-visible {
       <div class="hero-main">
 
         <h1 class="hero-title" data-reveal style="--d:60ms">
-          <span class="l1"><span class="ph">给 AI 工具一台</span><span class="ph">只属于你的服务器，</span></span>
-          <span class="l2"><span class="ph">和一个只属于你的</span><span class="ph">海外住宅 IP</span></span>
+          <span class="l1"><span class="ph">给你一台能安全使用</span></span>
+          <span class="l2"><span class="ph">Claude 或 GPT 的环境</span></span>
         </h1>
 
         <p class="hero-lead" data-reveal style="--d:120ms">
