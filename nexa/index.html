@@ -3505,6 +3505,8 @@ button:focus-visible {
 .pcard.featured:hover { border-color: rgba(198, 162, 94, .48); box-shadow: 0 30px 68px -38px rgba(0, 0, 0, .94), inset 0 0 52px rgba(194, 155, 94, .04); }
 
 </style>
+<link rel="preconnect" href="https://embed.tawk.to" crossorigin>
+<link rel="preconnect" href="https://va.tawk.to" crossorigin>
 </head>
 <body>
 
@@ -5056,7 +5058,10 @@ button:focus-visible {
     }
     let curOrder = null;
     function open() {
-      if (typeof window.NexaTawkOpen === 'function' && window.NexaTawkOpen()) return;
+      if (typeof window.NexaTawkOpen === 'function' && window.NexaTawkOpen(openFallback)) return;
+      openFallback();
+    }
+    function openFallback() {
       const o = latest();
       curOrder = o;
       if (o) { q('ordwrap').hidden = false; q('ordno').textContent = o.id; } else { q('ordwrap').hidden = true; q('ordno').textContent = ''; }
@@ -5660,9 +5665,38 @@ Tawk_API.onLoad = function () {
   try { Tawk_API.hideWidget(); } catch (e) {}
 };
 Tawk_API.onChatMinimized = function () { try { Tawk_API.hideWidget(); } catch (e) {} };
-window.NexaTawkOpen = function () {
-  if (!window.__nexaTawkReady || !window.Tawk_API || typeof window.Tawk_API.maximize !== 'function') return false;
-  try { window.Tawk_API.showWidget(); window.Tawk_API.maximize(); return true; } catch (e) { return false; }
+window.NexaTawkOpen = function (onUnavailable) {
+  var callOpen = function () {
+    try { window.Tawk_API.showWidget(); window.Tawk_API.maximize(); } catch (e) {}
+  };
+  if (window.__nexaTawkReady && window.Tawk_API && typeof window.Tawk_API.maximize === 'function') {
+    callOpen();
+    return true;
+  }
+  if (window.__nexaTawkWaiting) return true;
+  window.__nexaTawkWaiting = true;
+  var fab = document.getElementById('chatFab');
+  var label = fab ? fab.querySelector('.fab-label') : null;
+  var oldLabel = label ? label.textContent : '';
+  if (label) label.textContent = '连接中…';
+  if (fab) fab.setAttribute('aria-busy', 'true');
+  var started = Date.now();
+  var timer = setInterval(function () {
+    if (window.__nexaTawkReady) {
+      clearInterval(timer);
+      window.__nexaTawkWaiting = false;
+      if (label) label.textContent = oldLabel;
+      if (fab) fab.removeAttribute('aria-busy');
+      callOpen();
+    } else if (Date.now() - started >= 6000) {
+      clearInterval(timer);
+      window.__nexaTawkWaiting = false;
+      if (label) label.textContent = oldLabel;
+      if (fab) fab.removeAttribute('aria-busy');
+      if (typeof onUnavailable === 'function') onUnavailable();
+    }
+  }, 250);
+  return true;
 };
 (function(){
 var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
