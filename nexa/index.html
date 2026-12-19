@@ -3507,6 +3507,20 @@ button:focus-visible {
 </style>
 <link rel="preconnect" href="https://embed.tawk.to" crossorigin>
 <link rel="preconnect" href="https://va.tawk.to" crossorigin>
+<style id="tawk-loading-style">
+.tawk-wait { padding: 0; border: 0; background: transparent; color: var(--text); max-width: none; max-height: none; overflow: visible; }
+.tawk-wait::backdrop { background: rgba(6, 6, 7, .64); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.tawk-wait[open] { animation: buy-in .26s cubic-bezier(.2, .8, .2, 1); }
+.tawk-wait[open]::backdrop { animation: buy-fade .25s ease; }
+.tawk-wait-card { position: relative; width: min(390px, calc(100vw - 28px)); padding: 34px 28px 30px; border-radius: 22px; text-align: center; border: 1px solid rgba(194, 155, 94, .28); background: linear-gradient(160deg, #191919, #0E0E0F); box-shadow: 0 32px 80px -38px rgba(0, 0, 0, .95), inset 0 1px 0 rgba(236, 232, 222, .06); }
+.tawk-wait .sup-x { top: 12px; right: 12px; }
+.tawk-wait-ring { display: block; width: 56px; height: 56px; margin: 2px auto 20px; border-radius: 50%; border: 3px solid rgba(194, 155, 94, .2); border-top-color: #E6C989; border-right-color: rgba(230, 201, 137, .55); box-shadow: 0 0 34px rgba(194, 155, 94, .13); animation: tawk-wait-spin .85s linear infinite; }
+.tawk-wait-ring::after { content: ""; display: block; width: 22px; height: 22px; margin: 14px auto 0; border-radius: 50%; border: 1px solid rgba(194, 155, 94, .24); }
+.tawk-wait h3 { margin-top: 6px; font-size: 22px; font-weight: 700; letter-spacing: -.01em; }
+#tawkWaitNote { margin-top: 10px; font-size: 13px; line-height: 1.7; color: var(--mute); }
+@keyframes tawk-wait-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .tawk-wait-ring { animation-duration: 2.6s; } }
+</style>
 </head>
 <body>
 
@@ -4497,6 +4511,19 @@ button:focus-visible {
 
       <button class="btn btn-accent btn-block sup-copy" type="button" data-s="copymsg">复制订单信息，直接粘贴给客服</button>
       <p class="sup-tip">QQ 搜号码加好友也可以；群号可在 QQ「加群/找群」里直接搜索。</p>
+    </div>
+  </dialog>
+
+  <!-- Tawk 实时客服加载状态 -->
+  <dialog class="tawk-wait" id="tawkWait" aria-labelledby="tawkWaitTitle" aria-describedby="tawkWaitNote">
+    <div class="tawk-wait-card">
+      <button class="buy-x sup-x" type="button" data-tawk-wait-close aria-label="关闭">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <span class="tawk-wait-ring" aria-hidden="true"></span>
+      <p class="buy-eyebrow">在线客服</p>
+      <h3 id="tawkWaitTitle">正在连接在线客服…</h3>
+      <p id="tawkWaitNote">正在打开实时聊天窗口，请稍候。若连接超时，会自动显示备用联系方式。</p>
     </div>
   </dialog>
 
@@ -5666,38 +5693,52 @@ Tawk_API.onLoad = function () {
 };
 Tawk_API.onChatMinimized = function () { try { Tawk_API.hideWidget(); } catch (e) {} };
 window.NexaTawkOpen = function (onUnavailable) {
-  var callOpen = function () {
+  var waitDlg = document.getElementById('tawkWait');
+  var fab = document.getElementById('chatFab');
+  var label = fab ? fab.querySelector('.fab-label') : null;
+  var oldLabel = label ? label.textContent : '';
+  function cleanup() {
+    if (window.__nexaTawkTimer) { clearInterval(window.__nexaTawkTimer); window.__nexaTawkTimer = null; }
+    window.__nexaTawkWaiting = false;
+    if (label) label.textContent = oldLabel;
+    if (fab) fab.removeAttribute('aria-busy');
+    if (waitDlg && waitDlg.open) { try { waitDlg.close(); } catch (e) {} }
+  }
+  function callOpen() {
     try { window.Tawk_API.showWidget(); window.Tawk_API.maximize(); } catch (e) {}
-  };
+  }
   if (window.__nexaTawkReady && window.Tawk_API && typeof window.Tawk_API.maximize === 'function') {
     callOpen();
     return true;
   }
   if (window.__nexaTawkWaiting) return true;
   window.__nexaTawkWaiting = true;
-  var fab = document.getElementById('chatFab');
-  var label = fab ? fab.querySelector('.fab-label') : null;
-  var oldLabel = label ? label.textContent : '';
+  window.__nexaTawkAbort = cleanup;
   if (label) label.textContent = '连接中…';
   if (fab) fab.setAttribute('aria-busy', 'true');
+  if (waitDlg && !waitDlg.open && typeof waitDlg.showModal === 'function') { try { waitDlg.showModal(); } catch (e) {} }
   var started = Date.now();
-  var timer = setInterval(function () {
+  window.__nexaTawkTimer = setInterval(function () {
     if (window.__nexaTawkReady) {
-      clearInterval(timer);
-      window.__nexaTawkWaiting = false;
-      if (label) label.textContent = oldLabel;
-      if (fab) fab.removeAttribute('aria-busy');
+      cleanup();
       callOpen();
-    } else if (Date.now() - started >= 6000) {
-      clearInterval(timer);
-      window.__nexaTawkWaiting = false;
-      if (label) label.textContent = oldLabel;
-      if (fab) fab.removeAttribute('aria-busy');
-      if (typeof onUnavailable === 'function') onUnavailable();
+    } else if (Date.now() - started >= 8000) {
+      cleanup();
+      if (typeof onUnavailable === 'function') setTimeout(onUnavailable, 0);
     }
   }, 250);
   return true;
 };
+(function () {
+  var w = document.getElementById('tawkWait');
+  if (!w) return;
+  w.addEventListener('close', function () {
+    if (window.__nexaTawkWaiting && typeof window.__nexaTawkAbort === 'function') window.__nexaTawkAbort();
+  });
+  w.addEventListener('click', function (e) { if (e.target === w) { try { w.close(); } catch (e2) {} } });
+  var x = w.querySelector('[data-tawk-wait-close]');
+  if (x) x.addEventListener('click', function () { try { w.close(); } catch (e2) {} });
+})();
 (function(){
 var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
 s1.async=true;
