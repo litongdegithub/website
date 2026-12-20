@@ -3507,7 +3507,7 @@ button:focus-visible {
 </style>
 <style id="custom-edition-style">
 /* 2026-12-20：定制版——极光蓝紫，区别于专业版黑金与账号开通服务的金箔 */
-.pstack.pstack-custom { padding-right: 0; }
+.pstack.pstack-custom { padding-right: 40px; }
 .pstack.pstack-custom .pcard {
   border: 1px solid transparent;
   background:
@@ -3518,6 +3518,8 @@ button:focus-visible {
   box-shadow: 0 30px 70px -36px rgba(78, 62, 202, .62), inset 0 1px 0 rgba(255, 255, 255, .08), inset 0 0 50px rgba(109, 101, 255, .05);
 }
 .pstack.pstack-custom .pcard-top { padding-right: 56px; }
+.pstack.pstack-custom .face-peek { color: #B7C7FF; }
+.pstack.pstack-custom > .face[data-pos="1"]:hover, .pstack.pstack-custom > .face[data-pos="2"]:hover { border-color: rgba(150, 143, 255, .72); }
 .pstack.pstack-custom .pcard::before {
   content: ""; position: absolute; left: 30px; right: 30px; top: 0; height: 2px; border-radius: 0 0 2px 2px;
   background: linear-gradient(90deg, transparent, #82E8FF 18%, #A39CFF 52%, #F0B3FF 80%, transparent);
@@ -4184,7 +4186,7 @@ button:focus-visible {
           <h2 class="sec-title" data-reveal style="--d:60ms">从一条专属线路，<br><em>到无限个隔离环境</em></h2>
         </div>
         <p class="sec-lead" data-reveal style="--d:120ms">
-          按使用强度选一档：**基础版**一个人用刚刚好；**专业版**升级高配服务器、更高带宽与专人维护；**定制版**不限量开启隔离浏览器，每个浏览器独立对外 IP、专属语言与时区，手机也能统一对外出口 IP。三档都是**独享服务器 + 独享海外住宅 IP**，含**永久防封工具**。基础版 / 专业版首月含采购开通、之后按月续费，一次买 3 个月或 12 个月**享 95 折**；定制版为一次性定制方案。另可加购**账号开通服务 ¥150**：充值指导 + 美国手机号实体卡、海外银行卡办理与开通。
+          按使用强度选一档：**基础版**一个人用刚刚好；**专业版**升级高配服务器、更高带宽与专人维护；**定制版**不限量开启隔离浏览器，每个浏览器独立对外 IP、专属语言与时区，手机也能统一对外出口 IP。三档都是**独享服务器 + 独享海外住宅 IP**，含**永久防封工具**；首月含采购开通、之后按月续费，一次买 3 个月或 12 个月**享 95 折**。定制版首月 ¥4,000，之后每月续费 ¥200。另可加购**账号开通服务 ¥150**：充值指导 + 美国手机号实体卡、海外银行卡办理与开通。
         </p>
       </div>
 
@@ -4276,14 +4278,41 @@ button:focus-visible {
         <!-- 定制版 -->
         <div class="pstack pstack-custom" data-reveal style="--d:120ms">
           <article class="pcard face" data-p="0" data-pos="0">
+            <span class="face-peek" aria-hidden="true">按月</span>
             <span class="pcard-tag">旗舰定制</span>
-            <div class="pcard-top"><b>定制版</b><span class="chip">CUSTOM</span><span class="pcard-period">一次性</span></div>
-            <div class="pcard-price"><span class="cur">¥</span><span class="num">4,000</span><span class="unit">/ 一次性</span><span class="save"><span class="off is-first">隔离浏览器不限量</span></span></div>
-            <p class="pcard-renew">一次付费 · 专属客服 1 对 1 定制</p>
+            <div class="pcard-top"><b>定制版</b><span class="chip">CUSTOM</span><span class="pcard-period">按月</span></div>
+            <div class="pcard-price"><span class="cur">¥</span><span class="num">4,000</span><span class="unit">首月</span><span class="save"><span class="off is-first">隔离浏览器不限量</span></span></div>
+            <p class="pcard-renew">之后每月续费 <b>¥200</b></p>
             <p class="pcard-desc">为**多账号、多地区并行**而生。**隔离浏览器环境不限量开启**，每个浏览器拥有**独立对外 IP、专属语言与时区**；**手机也能统一对外出口 IP**，把电脑与手机的出口一起管好。</p>
             <dl class="rows"><div><dt>隔离浏览器环境</dt><dd class="yes">不限量</dd></div><div><dt>对外 IP</dt><dd class="yes">每个浏览器单独</dd></div><div><dt>语言与时区</dt><dd class="yes">每个浏览器专属</dd></div><div><dt>手机出口 IP</dt><dd class="yes">支持统一对外</dd></div><div><dt>服务方式</dt><dd>专人 1 对 1 对接</dd></div></dl>
             <div class="pcard-foot">
               <button class="btn btn-aurora btn-block" type="button">购买定制版</button>
+              <p class="pcard-note">适合：多账号、多地区运营，需要批量隔离环境的人</p>
+            </div>
+          </article>
+          <article class="pcard face" data-p="1" data-pos="1">
+            <span class="face-peek" aria-hidden="true">3 个月<i>95 折</i></span>
+            <span class="pcard-tag">旗舰定制</span>
+            <div class="pcard-top"><b>定制版</b><span class="chip">CUSTOM</span><span class="pcard-period">3 个月</span></div>
+            <div class="pcard-price"><span class="cur">¥</span><span class="num">4,180</span><span class="unit">/ 3 个月</span><span class="save"><s class="was">¥4,400</s><span class="off"><b>95 折</b><i></i>省 ¥220</span></span></div>
+            <p class="pcard-renew">首月 ¥4,000 + 续费 2 个月 × ¥200，再打 95 折 · 折合每月约 <b>¥1,393</b></p>
+            <p class="pcard-desc">为**多账号、多地区并行**而生。**隔离浏览器环境不限量开启**，每个浏览器拥有**独立对外 IP、专属语言与时区**；**手机也能统一对外出口 IP**，把电脑与手机的出口一起管好。</p>
+            <dl class="rows"><div><dt>隔离浏览器环境</dt><dd class="yes">不限量</dd></div><div><dt>对外 IP</dt><dd class="yes">每个浏览器单独</dd></div><div><dt>语言与时区</dt><dd class="yes">每个浏览器专属</dd></div><div><dt>手机出口 IP</dt><dd class="yes">支持统一对外</dd></div><div><dt>服务方式</dt><dd>专人 1 对 1 对接</dd></div></dl>
+            <div class="pcard-foot">
+              <button class="btn btn-aurora btn-block" type="button">购买定制版 · 3 个月</button>
+              <p class="pcard-note">适合：多账号、多地区运营，需要批量隔离环境的人</p>
+            </div>
+          </article>
+          <article class="pcard face" data-p="2" data-pos="2">
+            <span class="face-peek" aria-hidden="true">12 个月<i>95 折</i></span>
+            <span class="pcard-tag">旗舰定制</span>
+            <div class="pcard-top"><b>定制版</b><span class="chip">CUSTOM</span><span class="pcard-period">12 个月</span></div>
+            <div class="pcard-price"><span class="cur">¥</span><span class="num">5,890</span><span class="unit">/ 12 个月</span><span class="save"><s class="was">¥6,200</s><span class="off"><b>95 折</b><i></i>省 ¥310</span></span></div>
+            <p class="pcard-renew">首月 ¥4,000 + 续费 11 个月 × ¥200，再打 95 折 · 折合每月约 <b>¥491</b></p>
+            <p class="pcard-desc">为**多账号、多地区并行**而生。**隔离浏览器环境不限量开启**，每个浏览器拥有**独立对外 IP、专属语言与时区**；**手机也能统一对外出口 IP**，把电脑与手机的出口一起管好。</p>
+            <dl class="rows"><div><dt>隔离浏览器环境</dt><dd class="yes">不限量</dd></div><div><dt>对外 IP</dt><dd class="yes">每个浏览器单独</dd></div><div><dt>语言与时区</dt><dd class="yes">每个浏览器专属</dd></div><div><dt>手机出口 IP</dt><dd class="yes">支持统一对外</dd></div><div><dt>服务方式</dt><dd>专人 1 对 1 对接</dd></div></dl>
+            <div class="pcard-foot">
+              <button class="btn btn-aurora btn-block" type="button">购买定制版 · 12 个月</button>
               <p class="pcard-note">适合：多账号、多地区运营，需要批量隔离环境的人</p>
             </div>
           </article>
@@ -4339,7 +4368,7 @@ button:focus-visible {
       <div class="faq">
         <div class="faq-item" data-reveal>
           <button class="faq-q" type="button">基础版、专业版、定制版怎么选？<span class="pm"></span></button>
-          <div class="faq-a"><div><p>基础版适合一个人日常使用：一台专属服务器 + 一个独享海外住宅 IP。专业版在此基础上升级高配服务器、更高带宽，并由专人维护，每月维护费 ¥200。定制版面向多账号、多地区并行：隔离浏览器环境不限量，每个浏览器单独对外 IP，并拥有专属语言与时区；手机也支持统一对外出口 IP。</p></div></div>
+          <div class="faq-a"><div><p>基础版适合一个人日常使用：一台专属服务器 + 一个独享海外住宅 IP。专业版在此基础上升级高配服务器、更高带宽，并由专人维护，每月维护费 ¥200。定制版首月 ¥4,000，之后每月续费 ¥200；面向多账号、多地区并行：隔离浏览器环境不限量，每个浏览器单独对外 IP，并拥有专属语言与时区；手机也支持统一对外出口 IP。</p></div></div>
         </div>
         <div class="faq-item" data-reveal>
           <button class="faq-q" type="button">定制版可以做什么？<span class="pm"></span></button>
@@ -5084,7 +5113,7 @@ button:focus-visible {
     // 页面不放安装包地址：付款成功后由客服发送安装包，并 1 对 1 指导安装
     function dlRow(o) {
       const st = o.status || 0;
-      if (o.oneTime && o.kind === 'custom') return st >= 1
+      if (o.kind === 'custom') return st >= 1
         ? '<p class="ord-dl is-ready">' + CHAT + '定制方案由客服安排：点下方按钮联系客服，确认隔离浏览器环境与手机出口配置</p>'
         : '<p class="ord-dl">' + LOCK + '付款成功后，客服会联系你确认定制需求并安排开通</p>';
       if (o.oneTime) return st >= 1
@@ -5118,7 +5147,7 @@ button:focus-visible {
         const st = o.status || 0;
         const stepList = o.oneTime ? ['已下单', '已付款', '专人安排服务', '服务完成'] : STEPS;
         const steps = stepList.map((t, i) => '<li class="' + (i < st ? 'done' : i === st ? 'done cur' : '') + '"><i></i>' + t + '</li>').join('');
-        const period = o.kind === 'custom' ? '定制方案' : o.oneTime ? '一次性' : o.months === 1 ? '按月' : o.months + ' 个月';
+        const period = o.oneTime ? '一次性' : o.months === 1 ? '按月' : o.months + ' 个月';
         return '<article class="ord' + (o.id === newest ? ' is-new' : '') + '" data-id="' + o.id + '">'
           + '<div class="ord-top"><div class="ord-name">' + o.name + '<em>' + o.chip + '</em><small>' + period + '</small></div><span class="ord-st s' + st + '">' + STATUS[st] + '</span></div>'
           + '<div class="ord-amt"><b>' + yuan(o.total) + '</b><span>' + o.way + (!o.oneTime && o.months === 1 ? ' · 之后每月 ' + yuan(o.renew) : '') + '</span></div>'
@@ -5205,7 +5234,7 @@ button:focus-visible {
     };
     function message(o) {
       if (!o) return '你好，我想了解 Nexa，麻烦联系我。';
-      const period = o.kind === 'custom' ? '定制方案' : o.oneTime ? '一次性' : o.months === 1 ? '按月' : o.months + ' 个月';
+      const period = o.oneTime ? '一次性' : o.months === 1 ? '按月' : o.months + ' 个月';
       return 'Nexa 订单 ' + o.id + '\n版本：' + o.name + ' ' + o.chip + '\n时长：' + period +
         '\n金额：¥' + Number(o.total).toLocaleString('en-US') + '\n付款方式：' + o.way +
         '\n我已经付款，麻烦帮我开通，谢谢。';
@@ -5244,7 +5273,7 @@ button:focus-visible {
     const PLANS = [
       { name: '基础版', chip: 'BASIC', first: 499, renew: 150, incl: ['专属服务器 1 台', '独享海外住宅 IP 1 个', '永久防封工具'], gift: '' },
       { name: '专业版', chip: 'PRO', first: 599, renew: 200, incl: ['高配专属服务器', '海外住宅 IP · 更高带宽', '专人维护', '永久防封工具'], gift: '' },
-      { name: '定制版', chip: 'CUSTOM', first: 4000, renew: 0, incl: ['隔离浏览器环境 · 不限量', '每个浏览器独立对外 IP', '专属语言与时区', '手机支持统一对外出口 IP'], gift: '', oneTime: true, kind: 'custom' },
+      { name: '定制版', chip: 'CUSTOM', first: 4000, renew: 200, incl: ['隔离浏览器环境 · 不限量', '每个浏览器独立对外 IP', '专属语言与时区', '手机支持统一对外出口 IP'], gift: '', kind: 'custom' },
       { name: '账号开通服务', chip: 'SETUP', first: 150, renew: 0, incl: ['专业人员指导充值 Claude / GPT（¥50）', '美国手机号实体卡 + 海外银行卡办理与开通（¥100）'], gift: '', oneTime: true, kind: 'service' },
     ];
     const MONTHS = [1, 3, 12];
@@ -5279,17 +5308,10 @@ button:focus-visible {
       let lines, total, was = '', save = '';
       if (p.oneTime) {
         total = p.first;
-        if (p.kind === 'custom') {
-          lines = '<div><dt>定制版 · 一次性定制方案</dt><dd>' + yuan(total) + '</dd></div>'
-                + '<div class="sub"><dt>隔离浏览器环境不限量 · 独立 IP / 语言 / 时区</dt><dd>已包含</dd></div>'
-                + '<div class="sub"><dt>手机也支持统一对外出口 IP</dt><dd>已包含</dd></div>';
-          save = '一次付费 · 专属客服 1 对 1 开通';
-        } else {
-          lines = '<div><dt>一次性服务费（两项合计）</dt><dd>' + yuan(total) + '</dd></div>'
-                + '<div class="sub"><dt>专业人员充值指导（Claude / GPT）</dt><dd>' + yuan(50) + '</dd></div>'
-                + '<div class="sub"><dt>美国手机号实体卡 + 海外银行卡开通</dt><dd>' + yuan(100) + '</dd></div>';
-          save = '两项服务，一次收费';
-        }
+        lines = '<div><dt>一次性服务费（两项合计）</dt><dd>' + yuan(total) + '</dd></div>'
+              + '<div class="sub"><dt>专业人员充值指导（Claude / GPT）</dt><dd>' + yuan(50) + '</dd></div>'
+              + '<div class="sub"><dt>美国手机号实体卡 + 海外银行卡开通</dt><dd>' + yuan(100) + '</dd></div>';
+        save = '两项服务，一次收费';
       } else if (m === 1) {
         total = p.first;
         lines = '<div><dt>首月（含服务器和住宅 IP 采购开通）</dt><dd>' + yuan(p.first) + '</dd></div>'
@@ -5306,10 +5328,10 @@ button:focus-visible {
       $('lines').innerHTML = lines;
       $('incl').innerHTML = p.incl.map((t) => '<li>' + t + '</li>').join('') + (p.gift ? '<li class="gift">' + p.gift + '</li>' : '');
       $('total').textContent = yuan(total); $('was').textContent = was; $('save').textContent = save;
-      if (buyNext) buyNext.innerHTML = p.oneTime
-        ? (p.kind === 'custom'
-          ? '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 18.5V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H8.5L5 18.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg> 付款后点右下角「在线客服」发送订单号，专属客服会与你确认需求并安排开通。'
-          : '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 18.5V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H8.5L5 18.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg> 付款后点右下角「在线客服」发送订单号，客服会一对一安排充值指导、美国手机号实体卡与海外银行卡开通服务。')
+      if (buyNext) buyNext.innerHTML = p.kind === 'custom'
+        ? '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 18.5V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H8.5L5 18.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg> 付款后点右下角「在线客服」发送订单号，专属客服会与你确认需求并安排开通。'
+        : p.oneTime
+        ? '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 18.5V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H8.5L5 18.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg> 付款后点右下角「在线客服」发送订单号，客服会一对一安排充值指导、美国手机号实体卡与海外银行卡开通服务。'
         : buyNextHTML;
       const way = dlg.querySelector('input[name="pay"]:checked').value;
       go.textContent = (way === '支付宝' ? '用支付宝付款 ' : '用微信支付 ') + yuan(total);
