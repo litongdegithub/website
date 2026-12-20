@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nexa · 给 Claude、ChatGPT、Gemini 用的专属服务器与海外住宅 IP</title>
-<meta name="description" content="Claude、ChatGPT、Gemini 频繁让你验证？因为出口 IP 一直在跳。Nexa 给你一台只属于你的服务器和一个只属于你的海外住宅 IP：出口固定、不与他人共用，AI 工具整个程序（含内置浏览器）都走专属线路；每个代理 IP 一个独立浏览器，环境特征可隐藏，手机也能用同一条线路，断线 0.3 秒切断网络，服务器不记访问日志。">
+<title>Nexa · Claude / ChatGPT / Gemini 专属线路｜基础版 · 专业版 · 定制版</title>
+<meta name="description" content="Claude、ChatGPT、Gemini 频繁验证？共享 IP 才是不稳定的根源。Nexa 提供独享服务器 + 独享海外住宅 IP：出口固定、不超售、不与他人共用；AI 工具整个程序（含内置浏览器）走专属线路，断线 0.3 秒切断网络，服务器不记访问日志。基础版、专业版、定制版三档可选：定制版不限量开启隔离浏览器，每个浏览器独立对外 IP、专属语言与时区，手机也能统一出口 IP。">
 <meta name="theme-color" content="#0E0E10">
 <script>
 /* 百度统计：填上 hm.js? 后面那串 ID 即生效；留空则什么都不加载 */
@@ -2776,7 +2776,7 @@ button:focus-visible {
 .pstack { position: relative; display: grid; padding-right: 40px; }
 .pstack.pstack-service { padding-right: 0; }
 
-/* 定制服务：金箔双线相框 */
+/* 账号开通服务：金箔双线相框 */
 .pstack.pstack-service .pcard {
   border: 4px solid transparent;
   border-radius: var(--r-card);
@@ -3010,14 +3010,14 @@ button:focus-visible {
   .buy-foot { margin-top: auto; padding-top: 16px; }
   .buy-total b { font-size: 32px; }
 }
-.buy-incl::before { content: "这个版本包含"; flex-basis: 100%; margin-bottom: 3px; font-size: 12px; letter-spacing: .06em; color: var(--mute); }
+.buy-incl::before { content: "包含内容"; flex-basis: 100%; margin-bottom: 3px; font-size: 12px; letter-spacing: .06em; color: var(--mute); }
 @media (max-width: 760px) {
   /* 手机：付款按钮固定在底部，不用滚到最下面 */
   .buy-foot { position: sticky; bottom: calc(-18px - env(safe-area-inset-bottom)); margin: 18px -18px calc(-18px - env(safe-area-inset-bottom)); padding: 14px 18px calc(16px + env(safe-area-inset-bottom)); background: linear-gradient(180deg, rgba(23, 23, 26, .92), #17171A 30%); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 2; }
   .buy-foot .buy-next { display: none; }
   .buy-side .buy-pay { margin-bottom: 0; }
 }
-@media (max-width: 760px) { .buy-plan + .buy-side::after { content: "付款后点右下角「在线客服」发送订单号，专人为你采购配置服务器和住宅 IP。到期不续费即停止，不会自动扣款。"; font-size: 12.5px; line-height: 1.6; color: var(--mute); order: 3; } }
+@media (max-width: 760px) { .buy-plan + .buy-side::after { content: "付款后点右下角「在线客服」发送订单号，专人一对一为你采购配置服务器和住宅 IP。到期前会提醒，不自动扣款。"; font-size: 12.5px; line-height: 1.6; color: var(--mute); order: 3; } }
 
 /* ---------- 购买记录 ---------- */
 .rec-btn { position: relative; display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 14px; border-radius: 12px; font: inherit; font-size: 13.5px; font-weight: 550; color: var(--dim); background: rgba(236, 232, 222, .04); border: 1px solid rgba(236, 232, 222, .1); cursor: pointer; transition: color .2s, background .2s, border-color .2s; }
@@ -3246,7 +3246,7 @@ button:focus-visible {
 <style id="fxp-preview-style">
 /* ============================================================
    NEXA 高级特效 · 2026-12-18
-   1. 首屏光路  2. 定制服务金卡流光  3. 环境特征扫描
+   1. 首屏光路  2. 账号开通服务金卡流光  3. 环境特征扫描
    ============================================================ */
 .flow-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;border-radius:16px}
 .lp-stage > .lp-node{position:relative;z-index:1}
@@ -3450,7 +3450,7 @@ button:focus-visible {
 </style>
 
 <style id="custom-service-desc-color">
-/* 2026-12-18：定制服务的话术也改成彩色渐变 */
+/* 2026-12-18：账号开通服务的话术也改成彩色渐变 */
 .pstack.pstack-service .pcard-desc {
   background-image: linear-gradient(98deg, #FFF0B8 0%, #FFD081 16%, #FF9F8D 34%, #F3A8E3 53%, #ADB6FF 73%, #83E5DC 100%);
   background-size: 130% 100%;
@@ -3466,7 +3466,7 @@ button:focus-visible {
 </style>
 
 <style id="pro-blackgold-style">
-/* 2026-12-18：专业版经典黑金——黑为主、暗金为辅；去掉亮金边，把亮金箔留给定制服务 */
+/* 2026-12-18：专业版经典黑金——黑为主、暗金为辅；去掉亮金边，把亮金箔留给账号开通服务 */
 .pstack > .face.featured {
   background:
     linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(198,162,94,.78) 28%, rgba(232,207,151,.96) 50%, rgba(198,162,94,.78) 72%, rgba(0,0,0,0) 100%) top center / 66% 2px no-repeat,
@@ -3505,6 +3505,99 @@ button:focus-visible {
 .pcard.featured:hover { border-color: rgba(198, 162, 94, .48); box-shadow: 0 30px 68px -38px rgba(0, 0, 0, .94), inset 0 0 52px rgba(194, 155, 94, .04); }
 
 </style>
+<style id="custom-edition-style">
+/* 2026-12-20：定制版——极光蓝紫，区别于专业版黑金与账号开通服务的金箔 */
+.pstack.pstack-custom { padding-right: 0; }
+.pstack.pstack-custom .pcard {
+  border: 1px solid transparent;
+  background:
+    radial-gradient(120% 70% at 92% 0%, rgba(122, 107, 255, .28), transparent 58%) padding-box,
+    radial-gradient(80% 50% at 4% 100%, rgba(70, 215, 255, .11), transparent 62%) padding-box,
+    linear-gradient(160deg, #15132D 0%, #100F24 43%, #0C0D1C 100%) padding-box,
+    linear-gradient(145deg, #9EF2FF 0%, #8A8BFF 32%, #4C3F8F 58%, #D4A7FF 100%) border-box;
+  box-shadow: 0 30px 70px -36px rgba(78, 62, 202, .62), inset 0 1px 0 rgba(255, 255, 255, .08), inset 0 0 50px rgba(109, 101, 255, .05);
+}
+.pstack.pstack-custom .pcard-top { padding-right: 56px; }
+.pstack.pstack-custom .pcard::before {
+  content: ""; position: absolute; left: 30px; right: 30px; top: 0; height: 2px; border-radius: 0 0 2px 2px;
+  background: linear-gradient(90deg, transparent, #82E8FF 18%, #A39CFF 52%, #F0B3FF 80%, transparent);
+  pointer-events: none;
+}
+.pstack.pstack-custom .pcard::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
+  background: linear-gradient(115deg, transparent 30%, rgba(208, 227, 255, .95) 48%, transparent 66%) border-box;
+  background-size: 260% 100%; background-repeat: no-repeat;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none; z-index: 2; opacity: .8;
+  animation: nexa-aurora-sweep 6.8s linear infinite;
+}
+@keyframes nexa-aurora-sweep { 0% { background-position: 170% 0; } 100% { background-position: -70% 0; } }
+.pstack.pstack-custom .pcard-tag {
+  background: linear-gradient(135deg, #C3F2FF, #9B94FF 58%, #E0B6FF);
+  color: #10102A; box-shadow: 0 4px 18px -6px rgba(131, 143, 255, .7); font-weight: 700;
+}
+.pstack.pstack-custom .pcard-top b { color: #E1DEFF; }
+.pstack.pstack-custom .chip { border-color: rgba(139, 140, 255, .45); background: rgba(116, 120, 255, .13); color: #C0C0FF; }
+.pstack.pstack-custom .pcard-period { color: #A9E9FF; background: rgba(91, 197, 255, .12); }
+.pstack.pstack-custom .pcard-price .cur { color: #B8B5F0; }
+.pstack.pstack-custom .pcard-price .num {
+  color: #D8DCFF;
+  background: linear-gradient(100deg, #B5EEFF 0%, #CFC8FF 50%, #F0C5FF 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.pstack.pstack-custom .pcard-price .unit { color: #9695C8; }
+.pstack.pstack-custom .pcard-price .off.is-first { color: #B7B8FF; background: rgba(111, 115, 255, .12); border-color: rgba(133, 135, 255, .3); }
+.pstack.pstack-custom .pcard-renew { color: #9D9BC6; }
+.pstack.pstack-custom .pcard-desc { color: #BDBBE0; }
+.pstack.pstack-custom .pcard-desc b { color: #AEEBFF; font-weight: 600; }
+.pstack.pstack-custom .rows { border-top-color: rgba(135, 134, 255, .22); }
+.pstack.pstack-custom .rows > div { border-bottom-color: rgba(135, 134, 255, .13); }
+.pstack.pstack-custom .rows dt { color: #9F9CC6; }
+.pstack.pstack-custom .rows dd { color: #DCD9FF; }
+.pstack.pstack-custom .pcard-note { color: #8B89B3; }
+.pstack.pstack-custom .pcard:hover { box-shadow: 0 32px 74px -36px rgba(86, 72, 220, .7), inset 0 1px 0 rgba(255, 255, 255, .08); }
+.btn.btn-aurora { color: #0E1028; font-weight: 650; background: linear-gradient(100deg, #9BE7FF 0%, #A8A6FF 52%, #D5B4FF 100%); box-shadow: 0 12px 30px -14px rgba(113, 133, 255, .7), inset 0 1px 0 rgba(255, 255, 255, .45); }
+.btn.btn-aurora:hover { filter: brightness(1.08); box-shadow: 0 14px 34px -12px rgba(113, 133, 255, .85); }
+@media (prefers-reduced-motion: reduce) { .pstack.pstack-custom .pcard::after { animation: none; } }
+
+/* ---------- 账号开通服务：横向金箔服务条 ---------- */
+.service-band { margin-top: 18px; }
+.service-band .pcard {
+  display: grid; grid-template-columns: minmax(0, 1.07fr) minmax(0, 1.2fr) minmax(230px, .8fr);
+  grid-template-areas: "srvlead srvrows srvfoot";
+  column-gap: 34px; align-items: center; padding: 26px 30px 26px;
+}
+.service-band .srv-lead { grid-area: srvlead; min-width: 0; }
+.service-band .srv-kicker { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 9px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .14em; color: #E6C989; }
+.service-band .srv-lead .pcard-top { padding-right: 0; }
+.service-band .srv-lead .pcard-top b { font-size: 22px; }
+.service-band .srv-lead .pcard-price { margin-top: 10px; }
+.service-band .srv-lead .pcard-price .num { font-size: 46px; }
+.service-band .srv-lead .pcard-desc { margin-top: 8px; min-height: 0; font-size: 14px; line-height: 1.65; }
+.service-band .srv-rows { grid-area: srvrows; margin-top: 0; padding-top: 0; border-top: 0; align-self: center; }
+.service-band .srv-rows > div { padding: 8px 0; font-size: 13.5px; }
+.service-band .srv-rows dd { font-size: 13.5px; }
+.service-band .srv-foot { grid-area: srvfoot; margin-top: 0; padding-top: 0; align-self: center; }
+.service-band .srv-foot .pcard-note { margin-top: 12px; text-align: left; font-size: 12.5px; line-height: 1.55; }
+@media (max-width: 1180px) and (min-width: 1021px) {
+  .service-band .pcard { grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr); grid-template-areas: "srvlead srvrows" "srvfoot srvfoot"; row-gap: 18px; }
+  .service-band .srv-foot { display: flex; align-items: center; gap: 18px; }
+  .service-band .srv-foot .btn { width: auto; flex: none; padding: 0 26px; }
+  .service-band .srv-foot .pcard-note { margin-top: 0; text-align: left; flex: 1; }
+}
+@media (max-width: 1020px) {
+  .service-band { max-width: 520px; }
+  .service-band .pcard { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "srvlead" "srvrows" "srvfoot"; row-gap: 14px; padding: 24px 22px 24px; }
+  .service-band .srv-foot { display: block; }
+  .service-band .srv-foot .btn { width: 100%; }
+  .service-band .srv-foot .pcard-note { margin-top: 10px; }
+}
+</style>
+
 <link rel="preconnect" href="https://embed.tawk.to" crossorigin>
 <link rel="preconnect" href="https://va.tawk.to" crossorigin>
 <style id="tawk-loading-style">
@@ -3590,12 +3683,12 @@ button:focus-visible {
       <div class="hero-main">
 
         <h1 class="hero-title" data-reveal style="--d:60ms">
-          <span class="l1"><span class="ph">给你一台能安全使用</span></span>
-          <span class="l2"><span class="ph">Claude 或 GPT 的环境</span></span>
+          <span class="l1"><span class="ph">一条只属于你的线路</span></span>
+          <span class="l2"><span class="ph">安心用 Claude 与 GPT</span></span>
         </h1>
 
         <p class="hero-lead" data-reveal style="--d:120ms">
-          Claude、ChatGPT、Gemini 看到的都是你从哪个地址进来。共享节点今天德国、明天新加坡，还跟几百人挤一个出口——验证弹窗就是这么来的。Nexa 给你**单独一台服务器 + 一个只给你用的海外住宅 IP**：出口固定不跳国家，AI 工具整个程序（包括内置浏览器）都走这条线路，断线 0.3 秒切断网络，服务器不记访问日志。
+          Claude、ChatGPT、Gemini 反复验证，问题往往不在账号，而在出口：共享节点今天在德国、明天在新加坡，还要和几百人挤同一个 IP。Nexa 给你**一台专属服务器 + 一个独享海外住宅 IP**——出口固定、不超售、不与他人共用；AI 工具整个程序（含内置浏览器）都走这条线路，断线 0.3 秒切断网络，服务器不记访问日志。
         </p>
 
         <ul class="hero-points" data-reveal style="--d:180ms">
@@ -3753,7 +3846,7 @@ button:focus-visible {
           <h2 class="sec-title" data-reveal style="--d:60ms">不止 IP 一致，<br><em>整套环境都对齐</em></h2>
         </div>
         <p class="sec-lead" data-reveal style="--d:120ms">
-          网站不只看 IP。Nexa 把时区、界面语言、网页语言、字体、语音、定位、设备名一起照顾到；还能给每个代理 IP 一个独立浏览器，几个身份同时用也互不串数据。**以下为 Windows 版新功能。**
+          网站不只看 IP：时区、界面语言、网页语言、字体、语音、定位、设备名，都可能暴露你的真实环境。Nexa 把这些特征一并照顾好，还能给每个代理 IP 一个独立浏览器——Cookie、登录、语言、时区互不相通，多个身份同时使用也不串数据。**以下为 Windows 版新功能。**
         </p>
       </div>
 
@@ -3911,7 +4004,7 @@ button:focus-visible {
           <h2 class="sec-title" data-reveal style="--d:60ms">线路只属于你，<br><em>日志里没有你</em></h2>
         </div>
         <p class="sec-lead" data-reveal style="--d:120ms">
-          服务器和住宅 IP 只分配给你一个人，手机和 AI 工具内置浏览器也走同一条线路。流量从你的电脑加密出去，到你的服务器才解开；服务器不写访问日志——**每一层都默认不留痕**。
+          服务器和住宅 IP 只分配给你一个人。手机与 AI 工具内置浏览器共用同一条线路；流量从你的电脑加密出去，到你的服务器才解开；服务器不写访问日志——**每一层都默认不留痕**。
         </p>
       </div>
 
@@ -4088,53 +4181,53 @@ button:focus-visible {
           <span class="sec-icon" data-reveal>
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.8 14.9 9l6.7.8-4.9 4.6 1.3 6.6L12 17.8 5.9 21l1.3-6.6L2.4 9.8 9.1 9 12 2.8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
           </span>
-          <h2 class="sec-title" data-reveal style="--d:60ms">按月订阅，<br><em>线路只给你一个人</em></h2>
+          <h2 class="sec-title" data-reveal style="--d:60ms">从一条专属线路，<br><em>到无限个隔离环境</em></h2>
         </div>
         <p class="sec-lead" data-reveal style="--d:120ms">
-          个人版和专业版都是**独享服务器 + 独享海外住宅 IP**，都附带**永久防封工具**，区别在服务器配置、IP 带宽和专人维护。首月含采购开通，之后按月续费；一次买 3 个月或 12 个月**享 95 折**。另有一次性**「定制服务」¥150**：专业人员充值指导，以及美国手机号实体卡、海外银行卡办理与开通服务。
+          按使用强度选一档：**基础版**一个人用刚刚好；**专业版**升级高配服务器、更高带宽与专人维护；**定制版**不限量开启隔离浏览器，每个浏览器独立对外 IP、专属语言与时区，手机也能统一对外出口 IP。三档都是**独享服务器 + 独享海外住宅 IP**，含**永久防封工具**。基础版 / 专业版首月含采购开通、之后按月续费，一次买 3 个月或 12 个月**享 95 折**；定制版为一次性定制方案。另可加购**账号开通服务 ¥150**：充值指导 + 美国手机号实体卡、海外银行卡办理与开通。
         </p>
       </div>
 
             <div class="price-rail">
 
-        <!-- 个人版 -->
+        <!-- 基础版 -->
         <div class="pstack" data-reveal style="--d:0ms">
           <article class="pcard face" data-p="0" data-pos="0">
             <span class="face-peek" aria-hidden="true">按月</span>
-            <div class="pcard-top"><b>个人版</b><span class="chip">Solo</span><span class="pcard-period">按月</span></div>
+            <div class="pcard-top"><b>基础版</b><span class="chip">BASIC</span><span class="pcard-period">按月</span></div>
             <p class="pcard-gift is-solo"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.2 5 6v5.6c0 4.3 3 7.6 7 9.2 4-1.6 7-4.9 7-9.2V6l-7-2.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.8 12.2 2.2 2.2 4.2-4.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="g-word">享</span><span class="g-text">入门首选，一人独享整条线路</span><svg class="g-swash" viewBox="0 0 160 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7C40 2 92 1.5 158 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></p>
             <div class="pcard-price"><span class="cur">¥</span><span class="num">499</span><span class="unit">首月</span><span class="save"><span class="off is-first">含服务器与住宅 IP 采购开通</span></span></div>
             <p class="pcard-renew">之后每月续费 <b>¥150</b></p>
-            <p class="pcard-desc">**一台专属服务器 + 一个海外住宅 IP。**只给你一个人用，**附带永久防封工具**。</p>
+            <p class="pcard-desc">**一台专属服务器 + 一个独享海外住宅 IP**，只给你一个人用，**附带永久防封工具**。</p>
             <dl class="rows"><div><dt>专属服务器</dt><dd>1 台</dd></div><div><dt>海外住宅 IP</dt><dd>1 个 · 独享</dd></div><div><dt>永久防封工具</dt><dd class="yes">包含</dd></div><div><dt>开通方式</dt><dd>付款后联系客服专人采购</dd></div></dl>
             <div class="pcard-foot">
-              <button class="btn btn-ghost btn-block" type="button">购买个人版</button>
+              <button class="btn btn-ghost btn-block" type="button">购买基础版</button>
               <p class="pcard-note">适合：一个人日常上网</p>
             </div>
           </article>
           <article class="pcard face" data-p="1" data-pos="1">
             <span class="face-peek" aria-hidden="true">3 个月<i>95 折</i></span>
-            <div class="pcard-top"><b>个人版</b><span class="chip">Solo</span><span class="pcard-period">3 个月</span></div>
+            <div class="pcard-top"><b>基础版</b><span class="chip">BASIC</span><span class="pcard-period">3 个月</span></div>
             <p class="pcard-gift is-solo"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.2 5 6v5.6c0 4.3 3 7.6 7 9.2 4-1.6 7-4.9 7-9.2V6l-7-2.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.8 12.2 2.2 2.2 4.2-4.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="g-word">享</span><span class="g-text">入门首选，一人独享整条线路</span><svg class="g-swash" viewBox="0 0 160 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7C40 2 92 1.5 158 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></p>
             <div class="pcard-price"><span class="cur">¥</span><span class="num">759</span><span class="unit">/ 3 个月</span><span class="save"><s class="was">¥799</s><span class="off"><b>95 折</b><i></i>省 ¥40</span></span></div>
             <p class="pcard-renew">首月 ¥499 + 续费 2 个月 × ¥150，再打 95 折 · 折合每月约 <b>¥253</b></p>
-            <p class="pcard-desc">**一台专属服务器 + 一个海外住宅 IP。**只给你一个人用，**附带永久防封工具**。</p>
+            <p class="pcard-desc">**一台专属服务器 + 一个独享海外住宅 IP**，只给你一个人用，**附带永久防封工具**。</p>
             <dl class="rows"><div><dt>专属服务器</dt><dd>1 台</dd></div><div><dt>海外住宅 IP</dt><dd>1 个 · 独享</dd></div><div><dt>永久防封工具</dt><dd class="yes">包含</dd></div><div><dt>开通方式</dt><dd>付款后联系客服专人采购</dd></div></dl>
             <div class="pcard-foot">
-              <button class="btn btn-ghost btn-block" type="button">购买个人版 · 3 个月</button>
+              <button class="btn btn-ghost btn-block" type="button">购买基础版 · 3 个月</button>
               <p class="pcard-note">适合：一个人日常上网</p>
             </div>
           </article>
           <article class="pcard face" data-p="2" data-pos="2">
             <span class="face-peek" aria-hidden="true">12 个月<i>95 折</i></span>
-            <div class="pcard-top"><b>个人版</b><span class="chip">Solo</span><span class="pcard-period">12 个月</span></div>
+            <div class="pcard-top"><b>基础版</b><span class="chip">BASIC</span><span class="pcard-period">12 个月</span></div>
             <p class="pcard-gift is-solo"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.2 5 6v5.6c0 4.3 3 7.6 7 9.2 4-1.6 7-4.9 7-9.2V6l-7-2.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.8 12.2 2.2 2.2 4.2-4.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="g-word">享</span><span class="g-text">入门首选，一人独享整条线路</span><svg class="g-swash" viewBox="0 0 160 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7C40 2 92 1.5 158 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></p>
             <div class="pcard-price"><span class="cur">¥</span><span class="num">2,042</span><span class="unit">/ 12 个月</span><span class="save"><s class="was">¥2,149</s><span class="off"><b>95 折</b><i></i>省 ¥107</span></span></div>
             <p class="pcard-renew">首月 ¥499 + 续费 11 个月 × ¥150，再打 95 折 · 折合每月约 <b>¥170</b></p>
-            <p class="pcard-desc">**一台专属服务器 + 一个海外住宅 IP。**只给你一个人用，**附带永久防封工具**。</p>
+            <p class="pcard-desc">**一台专属服务器 + 一个独享海外住宅 IP**，只给你一个人用，**附带永久防封工具**。</p>
             <dl class="rows"><div><dt>专属服务器</dt><dd>1 台</dd></div><div><dt>海外住宅 IP</dt><dd>1 个 · 独享</dd></div><div><dt>永久防封工具</dt><dd class="yes">包含</dd></div><div><dt>开通方式</dt><dd>付款后联系客服专人采购</dd></div></dl>
             <div class="pcard-foot">
-              <button class="btn btn-ghost btn-block" type="button">购买个人版 · 12 个月</button>
+              <button class="btn btn-ghost btn-block" type="button">购买基础版 · 12 个月</button>
               <p class="pcard-note">适合：一个人日常上网</p>
             </div>
           </article>
@@ -4146,56 +4239,79 @@ button:focus-visible {
             <span class="face-peek" aria-hidden="true">按月</span>
             <span class="pcard-tag">主推</span><div class="pcard-top"><b>专业版</b><span class="chip">PRO</span><span class="pcard-period">按月</span></div>
             <div class="pcard-price"><span class="cur">¥</span><span class="num">599</span><span class="unit">首月</span><span class="save"><span class="off is-first">含服务器与住宅 IP 采购开通</span></span></div>
-            <p class="pcard-renew">之后每月续费 <b>¥150</b></p>
-            <p class="pcard-desc">服务器换成**高配**，住宅 IP 享有**更高带宽**，服务器和住宅 IP 都有**专人维护**，附带永久防封工具。</p>
+            <p class="pcard-renew">之后每月维护费 <b>¥200</b></p>
+            <p class="pcard-desc">升级**高配专属服务器**，独享**更高带宽的海外住宅 IP**，并配备**专人维护**；同样附带永久防封工具，速度与稳定性都更进一步。</p>
             <dl class="rows"><div><dt>专属服务器</dt><dd class="yes">1 台 · 高配</dd></div><div><dt>海外住宅 IP</dt><dd class="yes">1 个 · 更高带宽</dd></div><div><dt>专人维护</dt><dd class="yes">服务器与住宅 IP</dd></div><div><dt>永久防封工具</dt><dd class="yes">包含</dd></div><div><dt>开通方式</dt><dd>付款后联系客服专人采购</dd></div></dl>
             <div class="pcard-foot">
               <button class="btn btn-accent btn-block" type="button">购买专业版</button>
-              <p class="pcard-note">适合：对速度和稳定要求更高的人</p>
+              <p class="pcard-note">适合：对速度和稳定性要求更高的人</p>
             </div>
           </article>
           <article class="pcard face featured" data-p="1" data-pos="1">
             <span class="face-peek" aria-hidden="true">3 个月<i>95 折</i></span>
             <span class="pcard-tag">主推</span><div class="pcard-top"><b>专业版</b><span class="chip">PRO</span><span class="pcard-period">3 个月</span></div>
-            <div class="pcard-price"><span class="cur">¥</span><span class="num">854</span><span class="unit">/ 3 个月</span><span class="save"><s class="was">¥899</s><span class="off"><b>95 折</b><i></i>省 ¥45</span></span></div>
-            <p class="pcard-renew">首月 ¥599 + 续费 2 个月 × ¥150，再打 95 折 · 折合每月约 <b>¥285</b></p>
-            <p class="pcard-desc">服务器换成**高配**，住宅 IP 享有**更高带宽**，服务器和住宅 IP 都有**专人维护**，附带永久防封工具。</p>
+            <div class="pcard-price"><span class="cur">¥</span><span class="num">949</span><span class="unit">/ 3 个月</span><span class="save"><s class="was">¥999</s><span class="off"><b>95 折</b><i></i>省 ¥50</span></span></div>
+            <p class="pcard-renew">首月 ¥599 + 续费 2 个月 × ¥200，再打 95 折 · 折合每月约 <b>¥316</b></p>
+            <p class="pcard-desc">升级**高配专属服务器**，独享**更高带宽的海外住宅 IP**，并配备**专人维护**；同样附带永久防封工具，速度与稳定性都更进一步。</p>
             <dl class="rows"><div><dt>专属服务器</dt><dd class="yes">1 台 · 高配</dd></div><div><dt>海外住宅 IP</dt><dd class="yes">1 个 · 更高带宽</dd></div><div><dt>专人维护</dt><dd class="yes">服务器与住宅 IP</dd></div><div><dt>永久防封工具</dt><dd class="yes">包含</dd></div><div><dt>开通方式</dt><dd>付款后联系客服专人采购</dd></div></dl>
             <div class="pcard-foot">
               <button class="btn btn-accent btn-block" type="button">购买专业版 · 3 个月</button>
-              <p class="pcard-note">适合：对速度和稳定要求更高的人</p>
+              <p class="pcard-note">适合：对速度和稳定性要求更高的人</p>
             </div>
           </article>
           <article class="pcard face featured" data-p="2" data-pos="2">
             <span class="face-peek" aria-hidden="true">12 个月<i>95 折</i></span>
             <span class="pcard-tag">主推</span><div class="pcard-top"><b>专业版</b><span class="chip">PRO</span><span class="pcard-period">12 个月</span></div>
-            <div class="pcard-price"><span class="cur">¥</span><span class="num">2,137</span><span class="unit">/ 12 个月</span><span class="save"><s class="was">¥2,249</s><span class="off"><b>95 折</b><i></i>省 ¥112</span></span></div>
-            <p class="pcard-renew">首月 ¥599 + 续费 11 个月 × ¥150，再打 95 折 · 折合每月约 <b>¥178</b></p>
-            <p class="pcard-desc">服务器换成**高配**，住宅 IP 享有**更高带宽**，服务器和住宅 IP 都有**专人维护**，附带永久防封工具。</p>
+            <div class="pcard-price"><span class="cur">¥</span><span class="num">2,659</span><span class="unit">/ 12 个月</span><span class="save"><s class="was">¥2,799</s><span class="off"><b>95 折</b><i></i>省 ¥140</span></span></div>
+            <p class="pcard-renew">首月 ¥599 + 续费 11 个月 × ¥200，再打 95 折 · 折合每月约 <b>¥222</b></p>
+            <p class="pcard-desc">升级**高配专属服务器**，独享**更高带宽的海外住宅 IP**，并配备**专人维护**；同样附带永久防封工具，速度与稳定性都更进一步。</p>
             <dl class="rows"><div><dt>专属服务器</dt><dd class="yes">1 台 · 高配</dd></div><div><dt>海外住宅 IP</dt><dd class="yes">1 个 · 更高带宽</dd></div><div><dt>专人维护</dt><dd class="yes">服务器与住宅 IP</dd></div><div><dt>永久防封工具</dt><dd class="yes">包含</dd></div><div><dt>开通方式</dt><dd>付款后联系客服专人采购</dd></div></dl>
             <div class="pcard-foot">
               <button class="btn btn-accent btn-block" type="button">购买专业版 · 12 个月</button>
-              <p class="pcard-note">适合：对速度和稳定要求更高的人</p>
+              <p class="pcard-note">适合：对速度和稳定性要求更高的人</p>
             </div>
           </article>
         </div>
 
-        <!-- 定制服务 -->
-        <div class="pstack pstack-service" data-reveal style="--d:120ms">
+        <!-- 定制版 -->
+        <div class="pstack pstack-custom" data-reveal style="--d:120ms">
           <article class="pcard face" data-p="0" data-pos="0">
-            <span class="pcard-tag">专属定制</span>
-            <div class="pcard-top" style="padding-right:56px"><b>定制服务</b><span class="chip">CUSTOM</span><span class="pcard-period">一次性</span></div>
-            <div class="pcard-price"><span class="cur">¥</span><span class="num">150</span><span class="unit">/ 一次性</span></div>
-            <p class="pcard-renew">含：专业人员充值指导 <b>¥50</b> + 手机号 / 银行卡办理与开通 <b>¥100</b></p>
-            <p class="pcard-desc">**专业人员教你充值 Claude / GPT**，并提供**美国手机号实体卡**与**海外银行卡办理与开通服务**，**后续养号与使用事项一站式服务到位**！</p>
-            <dl class="rows"><div><dt>充值指导</dt><dd>Claude / GPT 专业人员教学</dd></div><div><dt>美国手机号</dt><dd>实体卡开通服务</dd></div><div><dt>海外银行卡</dt><dd>开通服务</dd></div><div><dt>服务费</dt><dd class="yes">¥50 + ¥100 = ¥150</dd></div><div><dt>服务方式</dt><dd>付款后联系客服一对一</dd></div></dl>
+            <span class="pcard-tag">旗舰定制</span>
+            <div class="pcard-top"><b>定制版</b><span class="chip">CUSTOM</span><span class="pcard-period">一次性</span></div>
+            <div class="pcard-price"><span class="cur">¥</span><span class="num">4,000</span><span class="unit">/ 一次性</span><span class="save"><span class="off is-first">隔离浏览器不限量</span></span></div>
+            <p class="pcard-renew">一次付费 · 专属客服 1 对 1 定制</p>
+            <p class="pcard-desc">为**多账号、多地区并行**而生。**隔离浏览器环境不限量开启**，每个浏览器拥有**独立对外 IP、专属语言与时区**；**手机也能统一对外出口 IP**，把电脑与手机的出口一起管好。</p>
+            <dl class="rows"><div><dt>隔离浏览器环境</dt><dd class="yes">不限量</dd></div><div><dt>对外 IP</dt><dd class="yes">每个浏览器单独</dd></div><div><dt>语言与时区</dt><dd class="yes">每个浏览器专属</dd></div><div><dt>手机出口 IP</dt><dd class="yes">支持统一对外</dd></div><div><dt>服务方式</dt><dd>专人 1 对 1 对接</dd></div></dl>
             <div class="pcard-foot">
-              <button class="btn btn-ghost btn-block" type="button">购买定制服务</button>
-              <p class="pcard-note">适合：需要开通 Claude / GPT 或海外手机号、银行卡的人</p>
+              <button class="btn btn-aurora btn-block" type="button">购买定制版</button>
+              <p class="pcard-note">适合：多账号、多地区运营，需要批量隔离环境的人</p>
             </div>
           </article>
         </div>
 
+      </div>
+
+      <!-- 账号开通服务：可选加购 -->
+      <div class="service-band pstack pstack-service" data-reveal style="--d:180ms">
+        <article class="pcard face" data-p="0" data-pos="0">
+          <div class="srv-lead">
+            <span class="srv-kicker">可选加购 · ADD-ON</span>
+            <div class="pcard-top"><b>账号开通服务</b><span class="chip">SETUP</span><span class="pcard-period">一次性</span></div>
+            <div class="pcard-price"><span class="cur">¥</span><span class="num">150</span><span class="unit">/ 一次性</span></div>
+            <p class="pcard-desc">**专业人员手把手教你充值 Claude / GPT**，并协助办理**美国手机号实体卡**与**海外银行卡**。从账号开通到后续使用，一次讲清楚，不用自己摸索。</p>
+          </div>
+          <dl class="rows srv-rows">
+            <div><dt>充值指导</dt><dd>Claude / GPT 1 对 1 教学</dd></div>
+            <div><dt>美国手机号</dt><dd>实体卡办理与开通</dd></div>
+            <div><dt>海外银行卡</dt><dd>办理与开通服务</dd></div>
+            <div><dt>服务费</dt><dd class="yes">充值指导 ¥50 + 手机号 / 银行卡 ¥100</dd></div>
+            <div><dt>服务方式</dt><dd>付款后联系客服 1 对 1</dd></div>
+          </dl>
+          <div class="pcard-foot srv-foot">
+            <button class="btn btn-accent btn-block" type="button">购买账号开通服务</button>
+            <p class="pcard-note">适合：第一次开通 Claude / GPT，或需要美国手机号、海外银行卡的人</p>
+          </div>
+        </article>
       </div>
 
     </div>
@@ -4221,6 +4337,18 @@ button:focus-visible {
       </div>
 
       <div class="faq">
+        <div class="faq-item" data-reveal>
+          <button class="faq-q" type="button">基础版、专业版、定制版怎么选？<span class="pm"></span></button>
+          <div class="faq-a"><div><p>基础版适合一个人日常使用：一台专属服务器 + 一个独享海外住宅 IP。专业版在此基础上升级高配服务器、更高带宽，并由专人维护，每月维护费 ¥200。定制版面向多账号、多地区并行：隔离浏览器环境不限量，每个浏览器单独对外 IP，并拥有专属语言与时区；手机也支持统一对外出口 IP。</p></div></div>
+        </div>
+        <div class="faq-item" data-reveal>
+          <button class="faq-q" type="button">定制版可以做什么？<span class="pm"></span></button>
+          <div class="faq-a"><div><p>你可以无限制打开隔离浏览器环境：每个浏览器都有独立的对外 IP、专属语言与时区，Cookie、登录状态、缓存互不相通。手机也支持统一对外出口 IP。适合多账号、多地区运营等需要批量隔离环境的场景。</p></div></div>
+        </div>
+        <div class="faq-item" data-reveal>
+          <button class="faq-q" type="button">「账号开通服务」包含什么？<span class="pm"></span></button>
+          <div class="faq-a"><div><p>一次性的 ¥150 账号开通服务：专业人员 1 对 1 指导你为 Claude / GPT 充值（¥50），以及美国手机号实体卡、海外银行卡的办理与开通（¥100）。付款后联系客服安排，适合第一次开通 Claude / GPT，或需要美国手机号、海外银行卡的人。</p></div></div>
+        </div>
         <div class="faq-item" data-reveal>
           <button class="faq-q" type="button">服务器和 IP 真的只有我一个人用吗？<span class="pm"></span></button>
           <div class="faq-a"><div><p>是的。每台服务器、每个住宅 IP 只分配给一个账号，不超售、不和别人共用。你退订之后才会回收，清空之后才会重新分配。</p></div></div>
@@ -4401,7 +4529,7 @@ button:focus-visible {
         <button class="btn btn-accent btn-block buy-go" type="submit" data-b="go">支付宝付款 ¥599</button>
         <p class="buy-next">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 18.5V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H8.5L5 18.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-          付款后点右下角「在线客服」发送订单号，专人为你采购配置服务器和住宅 IP。到期不续费即停止，不会自动扣款。
+          付款后点右下角「在线客服」发送订单号，专人一对一为你采购配置服务器和住宅 IP。到期前会提醒，不自动扣款。
         </p>
         </div>
 
@@ -4462,7 +4590,7 @@ button:focus-visible {
       <h3 id="gateTitle">下单后才能获取<span data-g="os"> macOS 版</span></h3>
       <p class="gate-sub">页面不提供直接下载。付款成功后，客服会把安装包发给你，并 1 对 1 指导安装。</p>
       <ol class="gate-steps">
-        <li><i>1</i><b>选版本下单</b><span>个人版 / 专业版 / 定制服务</span></li>
+        <li><i>1</i><b>选版本下单</b><span>基础版 / 专业版 / 定制版 / 账号开通服务</span></li>
         <li><i>2</i><b>付款成功</b><span>支付宝或微信</span></li>
         <li><i>3</i><b>客服发安装包</b><span>macOS 和 Windows 都有</span></li>
       </ol>
@@ -4541,7 +4669,7 @@ button:focus-visible {
             </span>
             <span class="brand-name">Nexa</span>
           </a>
-          <p>个人专属服务器 + 专属住宅 IP。整条加密线路只给你一个人用，服务器不记访问日志。</p>
+          <p>给 Claude、ChatGPT、Gemini 的专属网络环境。独享服务器 + 独享海外住宅 IP，整条加密线路只属于你，服务器不记访问日志。</p>
         </div>
 
         <div class="footer-col">
@@ -4956,6 +5084,9 @@ button:focus-visible {
     // 页面不放安装包地址：付款成功后由客服发送安装包，并 1 对 1 指导安装
     function dlRow(o) {
       const st = o.status || 0;
+      if (o.oneTime && o.kind === 'custom') return st >= 1
+        ? '<p class="ord-dl is-ready">' + CHAT + '定制方案由客服安排：点下方按钮联系客服，确认隔离浏览器环境与手机出口配置</p>'
+        : '<p class="ord-dl">' + LOCK + '付款成功后，客服会联系你确认定制需求并安排开通</p>';
       if (o.oneTime) return st >= 1
         ? '<p class="ord-dl is-ready">' + CHAT + '服务由客服安排：点下方按钮联系客服，对接充值指导与手机号 / 银行卡开通服务</p>'
         : '<p class="ord-dl">' + LOCK + '付款成功后，客服会联系你安排充值指导与手机号 / 银行卡开通服务</p>';
@@ -4987,7 +5118,7 @@ button:focus-visible {
         const st = o.status || 0;
         const stepList = o.oneTime ? ['已下单', '已付款', '专人安排服务', '服务完成'] : STEPS;
         const steps = stepList.map((t, i) => '<li class="' + (i < st ? 'done' : i === st ? 'done cur' : '') + '"><i></i>' + t + '</li>').join('');
-        const period = o.oneTime ? '一次性' : o.months === 1 ? '按月' : o.months + ' 个月';
+        const period = o.kind === 'custom' ? '定制方案' : o.oneTime ? '一次性' : o.months === 1 ? '按月' : o.months + ' 个月';
         return '<article class="ord' + (o.id === newest ? ' is-new' : '') + '" data-id="' + o.id + '">'
           + '<div class="ord-top"><div class="ord-name">' + o.name + '<em>' + o.chip + '</em><small>' + period + '</small></div><span class="ord-st s' + st + '">' + STATUS[st] + '</span></div>'
           + '<div class="ord-amt"><b>' + yuan(o.total) + '</b><span>' + o.way + (!o.oneTime && o.months === 1 ? ' · 之后每月 ' + yuan(o.renew) : '') + '</span></div>'
@@ -4995,7 +5126,7 @@ button:focus-visible {
           + '<div class="ord-no"><span>订单号</span><code>' + o.id + '</code><button class="copy-no" type="button">复制</button></div>'
           + '<div class="ord-meta"><span>下单时间</span><span>' + when(o.time) + '</span></div>'
           + dlRow(o)
-          + '<div class="ord-act"><button class="btn btn-quiet" type="button" data-chat>' + (st >= 1 ? (o.oneTime ? '联系客服预约服务' : '联系客服获取安装包') : '联系客服开通') + '</button><button class="ord-del" type="button" data-del>删除</button></div>'
+          + '<div class="ord-act"><button class="btn btn-quiet" type="button" data-chat>' + (st >= 1 ? (o.kind === 'custom' ? '联系客服对接定制' : o.oneTime ? '联系客服预约服务' : '联系客服获取安装包') : '联系客服开通') + '</button><button class="ord-del" type="button" data-del>删除</button></div>'
           + '</article>';
       }).join('');
       list.querySelectorAll('.ord').forEach((el) => {
@@ -5074,7 +5205,7 @@ button:focus-visible {
     };
     function message(o) {
       if (!o) return '你好，我想了解 Nexa，麻烦联系我。';
-      const period = o.oneTime ? '一次性' : o.months === 1 ? '按月' : o.months + ' 个月';
+      const period = o.kind === 'custom' ? '定制方案' : o.oneTime ? '一次性' : o.months === 1 ? '按月' : o.months + ' 个月';
       return 'Nexa 订单 ' + o.id + '\n版本：' + o.name + ' ' + o.chip + '\n时长：' + period +
         '\n金额：¥' + Number(o.total).toLocaleString('en-US') + '\n付款方式：' + o.way +
         '\n我已经付款，麻烦帮我开通，谢谢。';
@@ -5111,9 +5242,10 @@ button:focus-visible {
     const dlg = document.getElementById('buy');
     if (!dlg || typeof dlg.showModal !== 'function') return;
     const PLANS = [
-      { name: '个人版', chip: 'Solo', first: 499, renew: 150, incl: ['专属服务器 1 台', '海外住宅 IP 1 个', '永久防封工具'], gift: '' },
-      { name: '专业版', chip: 'PRO', first: 599, renew: 150, incl: ['高配专属服务器', '海外住宅 IP · 更高带宽', '专人维护', '永久防封工具'], gift: '' },
-      { name: '定制服务', chip: 'CUSTOM', first: 150, renew: 0, incl: ['专业人员指导充值 Claude / GPT（¥50）', '美国手机号实体卡 + 海外银行卡办理与开通（¥100）'], gift: '', oneTime: true },
+      { name: '基础版', chip: 'BASIC', first: 499, renew: 150, incl: ['专属服务器 1 台', '独享海外住宅 IP 1 个', '永久防封工具'], gift: '' },
+      { name: '专业版', chip: 'PRO', first: 599, renew: 200, incl: ['高配专属服务器', '海外住宅 IP · 更高带宽', '专人维护', '永久防封工具'], gift: '' },
+      { name: '定制版', chip: 'CUSTOM', first: 4000, renew: 0, incl: ['隔离浏览器环境 · 不限量', '每个浏览器独立对外 IP', '专属语言与时区', '手机支持统一对外出口 IP'], gift: '', oneTime: true, kind: 'custom' },
+      { name: '账号开通服务', chip: 'SETUP', first: 150, renew: 0, incl: ['专业人员指导充值 Claude / GPT（¥50）', '美国手机号实体卡 + 海外银行卡办理与开通（¥100）'], gift: '', oneTime: true, kind: 'service' },
     ];
     const MONTHS = [1, 3, 12];
     const buySeg = dlg.querySelector('.buy-seg');
@@ -5147,10 +5279,17 @@ button:focus-visible {
       let lines, total, was = '', save = '';
       if (p.oneTime) {
         total = p.first;
-        lines = '<div><dt>一次性服务费（两项合计）</dt><dd>' + yuan(total) + '</dd></div>'
-              + '<div class="sub"><dt>专业人员充值指导（Claude / GPT）</dt><dd>' + yuan(50) + '</dd></div>'
-              + '<div class="sub"><dt>美国手机号实体卡 + 海外银行卡开通</dt><dd>' + yuan(100) + '</dd></div>';
-        save = '两项服务，一次收费';
+        if (p.kind === 'custom') {
+          lines = '<div><dt>定制版 · 一次性定制方案</dt><dd>' + yuan(total) + '</dd></div>'
+                + '<div class="sub"><dt>隔离浏览器环境不限量 · 独立 IP / 语言 / 时区</dt><dd>已包含</dd></div>'
+                + '<div class="sub"><dt>手机也支持统一对外出口 IP</dt><dd>已包含</dd></div>';
+          save = '一次付费 · 专属客服 1 对 1 开通';
+        } else {
+          lines = '<div><dt>一次性服务费（两项合计）</dt><dd>' + yuan(total) + '</dd></div>'
+                + '<div class="sub"><dt>专业人员充值指导（Claude / GPT）</dt><dd>' + yuan(50) + '</dd></div>'
+                + '<div class="sub"><dt>美国手机号实体卡 + 海外银行卡开通</dt><dd>' + yuan(100) + '</dd></div>';
+          save = '两项服务，一次收费';
+        }
       } else if (m === 1) {
         total = p.first;
         lines = '<div><dt>首月（含服务器和住宅 IP 采购开通）</dt><dd>' + yuan(p.first) + '</dd></div>'
@@ -5168,7 +5307,9 @@ button:focus-visible {
       $('incl').innerHTML = p.incl.map((t) => '<li>' + t + '</li>').join('') + (p.gift ? '<li class="gift">' + p.gift + '</li>' : '');
       $('total').textContent = yuan(total); $('was').textContent = was; $('save').textContent = save;
       if (buyNext) buyNext.innerHTML = p.oneTime
-        ? '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 18.5V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H8.5L5 18.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg> 付款后点右下角「在线客服」发送订单号，客服会一对一安排充值指导、美国手机号实体卡与海外银行卡开通服务。'
+        ? (p.kind === 'custom'
+          ? '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 18.5V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H8.5L5 18.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg> 付款后点右下角「在线客服」发送订单号，专属客服会与你确认需求并安排开通。'
+          : '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 18.5V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H8.5L5 18.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg> 付款后点右下角「在线客服」发送订单号，客服会一对一安排充值指导、美国手机号实体卡与海外银行卡开通服务。')
         : buyNextHTML;
       const way = dlg.querySelector('input[name="pay"]:checked').value;
       go.textContent = (way === '支付宝' ? '用支付宝付款 ' : '用微信支付 ') + yuan(total);
@@ -5210,7 +5351,7 @@ button:focus-visible {
       const p = PLANS[plan], m = MONTHS[period], total = totalPrice();
       if (curOrder && curOrder.plan === plan && curOrder.months === m && curOrder.way === way) return curOrder;
       if (curOrder) { try { window.NexaOrders.remove(curOrder.id); } catch (e) {} curOrder = null; }
-      const o = window.NexaOrders.add({ name: p.name, chip: p.chip, months: m, total, renew: p.renew, way, oneTime: !!p.oneTime });
+      const o = window.NexaOrders.add({ name: p.name, chip: p.chip, months: m, total, renew: p.renew, way, oneTime: !!p.oneTime, kind: p.kind || '' });
       curOrder = { id: o.id, plan: plan, months: m, way: way };
       return curOrder;
     }
@@ -5472,7 +5613,7 @@ button:focus-visible {
     }
   }
 
-  /* ---------- 2. 定制服务金卡：鼠标追光 + 轻微倾斜 ---------- */
+  /* ---------- 2. 账号开通服务金卡：鼠标追光 + 轻微倾斜 ---------- */
   var goldCard = document.querySelector('.pstack.pstack-service .pcard');
   if (goldCard && !reduce && window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     goldCard.addEventListener('pointermove', function (e) {
