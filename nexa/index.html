@@ -3662,6 +3662,55 @@ button:focus-visible {
 @media (prefers-reduced-motion: reduce) { .agent-tip { transition: none; } .agent-tip::after { animation: none; display: none; } }
 </style>
 
+<style id="renew-entry-style">
+/* 2026-12-26：老用户续费入口 —— 基础版 ¥150/月 · 专业版 ¥200/月 */
+.renew-band {
+  position: relative; margin-top: 18px; display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.38fr); align-items: center; gap: 30px;
+  padding: 26px 30px; border-radius: var(--r-card);
+  border: 1px solid rgba(230, 201, 137, .2);
+  background: radial-gradient(90% 120% at 100% 0%, rgba(194, 155, 94, .10), transparent 55%), linear-gradient(180deg, rgba(24, 24, 27, .94), rgba(16, 16, 19, .96));
+  box-shadow: 0 24px 60px -36px rgba(0, 0, 0, .8);
+}
+.renew-band::before {
+  content: ""; position: absolute; left: 30px; right: 30px; top: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(230, 201, 137, .55), transparent);
+}
+.renew-kicker {
+  display: block; margin-bottom: 8px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .14em; color: var(--accent);
+}
+.renew-copy h3 { font-size: 22px; font-weight: 700; letter-spacing: -.01em; line-height: 1.35; }
+.renew-copy p { margin-top: 8px; max-width: 380px; font-size: 13.5px; line-height: 1.65; color: var(--mute); }
+.renew-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.renew-plan {
+  display: flex; flex-direction: column; align-items: flex-start; width: 100%; min-width: 0;
+  padding: 16px 18px 14px; border-radius: 15px; border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(236, 232, 222, .045), rgba(236, 232, 222, .018));
+  color: var(--text); font: inherit; text-align: left; cursor: pointer;
+  transition: transform .25s var(--ease), border-color .25s, box-shadow .25s, background .25s;
+}
+.renew-plan:hover { transform: translateY(-2px); border-color: rgba(221, 190, 133, .5); box-shadow: 0 18px 36px -24px rgba(0, 0, 0, .8); }
+.renew-plan:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.renew-plan-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.renew-plan-name { font-size: 16px; font-weight: 700; letter-spacing: -.01em; }
+.renew-plan-chip { display: inline-flex; align-items: center; height: 19px; padding: 0 6px; border: 1px solid var(--line); border-radius: 5px; font-family: var(--f-mono); font-size: 10.5px; color: var(--dim); }
+.renew-plan-price { display: flex; align-items: baseline; gap: 4px; margin-top: 8px; color: var(--accent); font-variant-numeric: tabular-nums; }
+.renew-plan-price .cur { align-self: flex-start; margin-top: 4px; font-size: 15px; font-weight: 600; }
+.renew-plan-price .num { font-family: var(--f-head); font-size: 40px; font-weight: 700; line-height: 1; letter-spacing: -.04em; }
+.renew-plan-price .unit { font-size: 12.5px; color: var(--mute); }
+.renew-plan-desc { margin-top: 4px; font-size: 12.5px; color: var(--mute); }
+.renew-plan-cta { display: flex; align-items: center; justify-content: space-between; width: 100%; margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line-soft); font-size: 13px; font-weight: 600; color: var(--accent); }
+.renew-plan-cta svg { width: 15px; height: 15px; }
+.renew-plan.renew-pro { border-color: rgba(139, 140, 255, .28); background: linear-gradient(180deg, rgba(116, 120, 255, .085), rgba(116, 120, 255, .02)); }
+.renew-plan.renew-pro .renew-plan-price { color: #C9C5FF; }
+.renew-plan.renew-pro .renew-plan-cta { color: #B7B7FF; }
+.renew-plan.renew-pro:hover { border-color: rgba(150, 143, 255, .6); }
+@media (max-width: 1020px) {
+  .renew-band { max-width: 520px; grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 24px 22px; }
+  .renew-copy p { max-width: none; }
+}
+@media (max-width: 600px) { .renew-options { grid-template-columns: minmax(0, 1fr); } }
+</style>
 </head>
 <body>
 
@@ -3707,6 +3756,7 @@ button:focus-visible {
         <a href="#/" data-route="/">首页</a>
         <a href="#/env" data-route="/env">多环境</a>
         <a href="#/shop" data-route="/shop">价格</a>
+        <a href="#/renew" data-route="/renew">续费</a>
         <a href="#/tech" data-route="/tech">技术</a>
         <a href="#/guide" data-route="/guide">教程</a>
         <a href="#/help" data-route="/help">帮助</a>
@@ -4233,7 +4283,7 @@ button:focus-visible {
           <h2 class="sec-title" data-reveal style="--d:60ms">从一条专属线路，<br><em>到更高配的稳定体验</em></h2>
         </div>
         <p class="sec-lead" data-reveal style="--d:120ms">
-          按使用强度选一档：**基础版**一个人用刚刚好；**专业版**升级高配服务器、更高带宽与专人维护。两档都是**独享服务器 + 独享海外住宅 IP**，含**永久防封工具**；首月含采购开通、之后按月续费，一次买 3 个月或 12 个月**享 95 折**。另可加购**账号开通服务 ¥150**：充值指导 + 美国手机号实体卡、海外银行卡办理与开通。
+          按使用强度选一档：**基础版**一个人用刚刚好；**专业版**升级高配服务器、更高带宽与专人维护。两档都是**独享服务器 + 独享海外住宅 IP**，含**永久防封工具**；首月含采购开通、之后按月续费，一次买 3 个月或 12 个月**享 95 折**。另可加购**账号开通服务 ¥150**：充值指导 + 美国手机号实体卡、海外银行卡办理与开通。已开通用户可在下方「老用户续费」直接续订。
         </p>
       </div>
 
@@ -4324,6 +4374,29 @@ button:focus-visible {
 
       </div>
 
+      <!-- 老用户续费 -->
+      <div class="renew-band" id="renew" data-reveal style="--d:120ms">
+        <div class="renew-copy">
+          <span class="renew-kicker">老用户续费 · RENEW</span>
+          <h3 id="renewTitle">已经是 Nexa 用户？按月续费</h3>
+          <p>不用重新购买首月，也不重复收采购开通费。选择你的版本，续订 1 个月；到期前提醒，不自动扣款。</p>
+        </div>
+        <div class="renew-options">
+          <button class="renew-plan renew-basic" type="button" data-renew="0" aria-label="基础版续费，每月 150 元">
+            <span class="renew-plan-top"><span class="renew-plan-name">基础版续费</span><span class="renew-plan-chip">BASIC</span></span>
+            <span class="renew-plan-price"><span class="cur">¥</span><span class="num">150</span><span class="unit">/ 月</span></span>
+            <span class="renew-plan-desc">续订 1 个月 · 基础版月费</span>
+            <span class="renew-plan-cta">立即续费 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13m0 0-5.2-5.2M18 12l-5.2 5.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+          <button class="renew-plan renew-pro" type="button" data-renew="1" aria-label="专业版续费，每月 200 元">
+            <span class="renew-plan-top"><span class="renew-plan-name">专业版续费</span><span class="renew-plan-chip">PRO</span></span>
+            <span class="renew-plan-price"><span class="cur">¥</span><span class="num">200</span><span class="unit">/ 月</span></span>
+            <span class="renew-plan-desc">续订 1 个月 · 专业版月费</span>
+            <span class="renew-plan-cta">立即续费 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13m0 0-5.2-5.2M18 12l-5.2 5.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </div>
+      </div>
+
       <!-- 账号开通服务：可选加购 -->
       <div class="service-band pstack pstack-service" data-reveal style="--d:180ms">
         <article class="pcard face" data-p="0" data-pos="0">
@@ -4393,6 +4466,10 @@ button:focus-visible {
         <div class="faq-item" data-reveal>
           <button class="faq-q" type="button">换电脑要重新配置吗？<span class="pm"></span></button>
           <div class="faq-a"><div><p>不用。1.0.22 起支持迁移配置：在旧电脑导出迁移包，在新电脑导入即可，服务器和住宅 IP 都不变。</p></div></div>
+        </div>
+        <div class="faq-item" data-reveal>
+          <button class="faq-q" type="button">老用户怎么续费？<span class="pm"></span></button>
+          <div class="faq-a"><div><p>在价格区下方「老用户续费」选择你的版本：基础版 ¥150/月，专业版 ¥200/月。提交订单并扫码付款后，把订单号发给客服确认到账即可续期。续费只收 1 个月月费，不重复收取首月采购开通费。</p></div></div>
         </div>
         <div class="faq-item" data-reveal>
           <button class="faq-q" type="button">不续费会怎样？<span class="pm"></span></button>
@@ -4705,6 +4782,7 @@ button:focus-visible {
           <h4>产品</h4>
           <ul>
             <li><a href="#/shop">价格</a></li>
+            <li><a href="#/renew">老用户续费</a></li>
             <li><a href="#/env">多环境与隐私</a></li>
             <li><a href="#/tech">技术说明</a></li>
             <li><a href="#/guide">上手教程</a></li>
@@ -5033,6 +5111,7 @@ button:focus-visible {
     '/': 'home',
     '/env': 'env',
     '/shop': 'shop',
+    '/renew': 'renew',
     '/tech': 'tech',
     '/guide': 'guide',
     '/help': 'help',
@@ -5116,6 +5195,9 @@ button:focus-visible {
     // 页面不放安装包地址：付款成功后由客服发送安装包，并 1 对 1 指导安装
     function dlRow(o) {
       const st = o.status || 0;
+      if (o.kind === 'renew') return st >= 1
+        ? '<p class="ord-dl is-ready">' + CHAT + '续费订单由客服确认：点下方按钮联系客服，发送订单号，确认到账后为你续期</p>'
+        : '<p class="ord-dl">' + LOCK + '付款成功后，客服确认到账后为你续期</p>';
       if (o.kind === 'custom') return st >= 1
         ? '<p class="ord-dl is-ready">' + CHAT + '定制方案由客服安排：点下方按钮联系客服，确认隔离浏览器环境与手机出口配置</p>'
         : '<p class="ord-dl">' + LOCK + '付款成功后，客服会联系你确认定制需求并安排开通</p>';
@@ -5148,17 +5230,17 @@ button:focus-visible {
       }
       list.innerHTML = a.map((o) => {
         const st = o.status || 0;
-        const stepList = o.oneTime ? ['已下单', '已付款', '专人安排服务', '服务完成'] : STEPS;
+        const stepList = o.kind === 'renew' ? ['已下单', '已付款', '客服确认', '已续期'] : o.oneTime ? ['已下单', '已付款', '专人安排服务', '服务完成'] : STEPS;
         const steps = stepList.map((t, i) => '<li class="' + (i < st ? 'done' : i === st ? 'done cur' : '') + '"><i></i>' + t + '</li>').join('');
-        const period = o.oneTime ? '一次性' : o.months === 1 ? '按月' : o.months + ' 个月';
+        const period = o.kind === 'renew' ? '续订 1 个月' : o.oneTime ? '一次性' : o.months === 1 ? '按月' : o.months + ' 个月';
         return '<article class="ord' + (o.id === newest ? ' is-new' : '') + '" data-id="' + o.id + '">'
-          + '<div class="ord-top"><div class="ord-name">' + o.name + '<em>' + o.chip + '</em><small>' + period + '</small></div><span class="ord-st s' + st + '">' + STATUS[st] + '</span></div>'
-          + '<div class="ord-amt"><b>' + yuan(o.total) + '</b><span>' + o.way + (!o.oneTime && o.months === 1 ? ' · 之后每月 ' + yuan(o.renew) : '') + '</span></div>'
+          + '<div class="ord-top"><div class="ord-name">' + o.name + '<em>' + o.chip + '</em><small>' + period + '</small></div><span class="ord-st s' + st + '">' + (o.kind === 'renew' ? ['待付款', '待联系客服', '续期确认中', '已续期'][st] : STATUS[st]) + '</span></div>'
+          + '<div class="ord-amt"><b>' + yuan(o.total) + '</b><span>' + o.way + (o.kind === 'renew' ? ' · 续订 1 个月' : (!o.oneTime && o.months === 1 ? ' · 之后每月 ' + yuan(o.renew) : '')) + '</span></div>'
           + '<ol class="ord-steps">' + steps + '</ol>'
           + '<div class="ord-no"><span>订单号</span><code>' + o.id + '</code><button class="copy-no" type="button">复制</button></div>'
           + '<div class="ord-meta"><span>下单时间</span><span>' + when(o.time) + '</span></div>'
           + dlRow(o)
-          + '<div class="ord-act"><button class="btn btn-quiet" type="button" data-chat>' + (st >= 1 ? (o.kind === 'custom' ? '联系客服对接定制' : o.oneTime ? '联系客服预约服务' : '联系客服获取安装包') : '联系客服开通') + '</button><button class="ord-del" type="button" data-del>删除</button></div>'
+          + '<div class="ord-act"><button class="btn btn-quiet" type="button" data-chat>' + (st >= 1 ? (o.kind === 'custom' ? '联系客服对接定制' : o.kind === 'renew' ? '联系客服确认续费' : o.oneTime ? '联系客服预约服务' : '联系客服获取安装包') : '联系客服开通') + '</button><button class="ord-del" type="button" data-del>删除</button></div>'
           + '</article>';
       }).join('');
       list.querySelectorAll('.ord').forEach((el) => {
@@ -5237,10 +5319,10 @@ button:focus-visible {
     };
     function message(o) {
       if (!o) return '你好，我想了解 Nexa，麻烦联系我。';
-      const period = o.oneTime ? '一次性' : o.months === 1 ? '按月' : o.months + ' 个月';
+      const period = o.kind === 'renew' ? '续订 1 个月' : o.oneTime ? '一次性' : o.months === 1 ? '按月' : o.months + ' 个月';
       return 'Nexa 订单 ' + o.id + '\n版本：' + o.name + ' ' + o.chip + '\n时长：' + period +
         '\n金额：¥' + Number(o.total).toLocaleString('en-US') + '\n付款方式：' + o.way +
-        '\n我已经付款，麻烦帮我开通，谢谢。';
+        (o.kind === 'renew' ? '\n我已经付款，麻烦帮我续费，谢谢。' : '\n我已经付款，麻烦帮我开通，谢谢。');
     }
     function copyText(text, btn) {
       const done = () => { const t = btn.textContent; btn.textContent = '已复制'; btn.classList.add('ok'); setTimeout(() => { btn.textContent = t; btn.classList.remove('ok'); }, 1400); };
@@ -5277,11 +5359,15 @@ button:focus-visible {
       { name: '基础版', chip: 'BASIC', first: 499, renew: 150, incl: ['专属服务器 1 台', '独享海外住宅 IP 1 个', '永久防封工具'], gift: '' },
       { name: '专业版', chip: 'PRO', first: 599, renew: 200, incl: ['高配专属服务器', '海外住宅 IP · 更高带宽', '专人维护', '永久防封工具'], gift: '' },
       { name: '账号开通服务', chip: 'SETUP', first: 150, renew: 0, incl: ['专业人员指导充值 Claude / GPT（¥50）', '美国手机号实体卡 + 海外银行卡办理与开通（¥100）'], gift: '', oneTime: true, kind: 'service' },
+      { name: '基础版续费', chip: 'BASIC', first: 150, renew: 150, onlyMonth: true, kind: 'renew', incl: ['基础版月费 · 1 个月', '专属服务器 + 独享海外住宅 IP', '永久防封工具'], gift: '' },
+      { name: '专业版续费', chip: 'PRO', first: 200, renew: 200, onlyMonth: true, kind: 'renew', incl: ['专业版月费 · 1 个月', '高配专属服务器 + 更高带宽', '专人维护', '永久防封工具'], gift: '' },
     ];
     const MONTHS = [1, 3, 12];
     const buySeg = dlg.querySelector('.buy-seg');
     const buyNext = dlg.querySelector('.buy-next');
     const buyNextHTML = buyNext ? buyNext.innerHTML : '';
+    const bdNote = dlg.querySelector('.bd-note');
+    const bdNoteHTML = bdNote ? bdNote.innerHTML : '';
     const $ = (k) => dlg.querySelector('[data-b="' + k + '"]');
     const segBtns = [...dlg.querySelectorAll('.buy-seg button')];
     const thumb = dlg.querySelector('.buy-seg-thumb');
@@ -5302,13 +5388,18 @@ button:focus-visible {
       thumb.style.transform = 'translateX(' + (b.offsetLeft - 4) + 'px)';
     }
     function render() {
-      const p = PLANS[plan], m = MONTHS[period];
+      const p = PLANS[plan], m = p.onlyMonth ? 1 : MONTHS[period];
       $('name').textContent = p.name; $('chip').textContent = p.chip;
       segBtns.forEach((b, i) => b.setAttribute('aria-checked', String(i === period)));
-      if (buySeg) buySeg.style.display = p.oneTime ? 'none' : '';
-      if (!p.oneTime) placeThumb();
+      if (buySeg) buySeg.style.display = (p.oneTime || p.onlyMonth) ? 'none' : '';
+      if (!p.oneTime && !p.onlyMonth) placeThumb();
       let lines, total, was = '', save = '';
-      if (p.oneTime) {
+      if (p.kind === 'renew') {
+        total = p.first;
+        lines = '<div><dt>' + p.name.replace('续费', '') + '月费 · 续订 1 个月</dt><dd>' + yuan(total) + '</dd></div>'
+              + '<div class="sub"><dt>不重复收取首月采购开通费 · 到期前提醒，不自动扣款</dt><dd>1 个月</dd></div>';
+        save = '老用户按月续费';
+      } else if (p.oneTime) {
         total = p.first;
         lines = '<div><dt>一次性服务费（两项合计）</dt><dd>' + yuan(total) + '</dd></div>'
               + '<div class="sub"><dt>专业人员充值指导（Claude / GPT）</dt><dd>' + yuan(50) + '</dd></div>'
@@ -5330,11 +5421,13 @@ button:focus-visible {
       $('lines').innerHTML = lines;
       $('incl').innerHTML = p.incl.map((t) => '<li>' + t + '</li>').join('') + (p.gift ? '<li class="gift">' + p.gift + '</li>' : '');
       $('total').textContent = yuan(total); $('was').textContent = was; $('save').textContent = save;
+      if (bdNote) bdNote.innerHTML = p.kind === 'renew' ? '把订单号发给右下角「在线客服」，确认到账后为你续期。也可以点「查看购买记录」随时回看。' : bdNoteHTML;
       if (buyNext) buyNext.innerHTML = p.kind === 'custom'
         ? '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 18.5V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H8.5L5 18.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg> 付款后点右下角「在线客服」发送订单号，专属客服会与你确认需求并安排开通。'
         : p.oneTime
         ? '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 18.5V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H8.5L5 18.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg> 付款后点右下角「在线客服」发送订单号，客服会一对一安排充值指导、美国手机号实体卡与海外银行卡开通服务。'
         : buyNextHTML;
+      if (buyNext && p.kind === 'renew') buyNext.innerHTML = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 18.5V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H8.5L5 18.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg> 付款后点右下角「在线客服」发送订单号，客服确认到账后为你续期。'
       const way = dlg.querySelector('input[name="pay"]:checked').value;
       go.textContent = (way === '支付宝' ? '用支付宝付款 ' : '用微信支付 ') + yuan(total);
       qrw.hidden = true; paybar.hidden = false;
@@ -5355,12 +5448,18 @@ button:focus-visible {
         open(pi, Number(face.dataset.p) || 0);
       }));
     });
+    document.querySelectorAll('[data-renew]').forEach((b) => b.addEventListener('click', (e) => {
+      e.preventDefault();
+      const ri = 3 + Number(b.dataset.renew || 0);
+      open(ri, 0);
+      track('renew', 'open', PLANS[ri].name);
+    }));
     segBtns.forEach((b, i) => b.addEventListener('click', () => { period = i; render(); track('buy', 'period', MONTHS[i] + '个月'); }));
     dlg.querySelectorAll('input[name="pay"]').forEach((r) => r.addEventListener('change', () => { render(); track('buy', 'payway', r.value); }));
     dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
     dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });   // 点遮罩关闭
     function totalPrice() {
-      const p = PLANS[plan], m = MONTHS[period];
+      const p = PLANS[plan], m = p.onlyMonth ? 1 : MONTHS[period];
       return p.oneTime ? p.first : m === 1 ? p.first : Math.round((p.first + p.renew * (m - 1)) * 0.95);
     }
     function resetFoot() {
